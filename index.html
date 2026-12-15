@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Itinerario del viaje de Belén y Lucho por Europa — Madrid, Lloret de Mar, Costa Brava, Berlín y Benelux. Diciembre 2026 – Enero 2027.">
+<title>Belén y Lucho · Europa 2026–2027</title>
+<meta name="claude:search" content="Página de itinerario de un viaje de pareja por Europa entre diciembre 2026 y enero 2027. Recorre Madrid, Lloret de Mar, la Costa Brava, Berlín, Colonia, Ámsterdam y Amberes con fechas, vuelos, trenes y alojamiento. Incluye cuenta regresiva al despegue, línea de tiempo, lista de apps, armado de valija y un checklist de pendientes que se guarda en el navegador. Estilo cálido y editorial.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Paleta cálida · mediterránea · moderna */
+    --bg:          #faf4ea;   /* crema base */
+    --bg-2:        #f3e9d9;   /* crema profunda */
+    --surface:     #fffdf9;   /* tarjetas */
+    --surface-2:   #fbf6ec;
+    --ink:         #2c2320;   /* texto principal */
+    --ink-soft:    #6f6155;   /* secundario */
+    --ink-mute:    #a89a8b;   /* terciario */
+    --line:        #e7dccb;   /* bordes */
+    --line-soft:   #f0e7d7;
+
+    --terra:       #d2693f;   /* acento primario · terracota */
+    --terra-deep:  #b8552f;
+    --terra-soft:  #f6e2d6;
+    --teal:        #2f6b60;   /* verde azulado mediterráneo */
+    --teal-soft:   #dcebe6;
+    --gold:        #c98f33;   /* dorado · destacados */
+    --gold-soft:   #f6ebcf;
+    --rose:        #c77b74;   /* rosa romántico */
+    --rose-soft:   #f4e2df;
+
+    --ok:          #4e8d6e;   /* confirmado */
+    --ok-soft:     #dcede4;
+    --warn:        #c0842c;   /* atención */
+    --warn-soft:   #f6ebd3;
+
+    --mono:        "JetBrains Mono", ui-monospace, monospace;
+    --sans:        "DM Sans", system-ui, -apple-system, sans-serif;
+    --serif:       "Fraunces", Georgia, serif;
+
+    --radius:      18px;
+    --radius-sm:   12px;
+    --shadow:      0 1px 2px rgba(44,35,32,.04), 0 10px 30px -12px rgba(44,35,32,.14);
+    --shadow-sm:   0 1px 2px rgba(44,35,32,.05), 0 4px 14px -8px rgba(44,35,32,.12);
+    --maxw:        1080px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--terra);color:#fff}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(250,244,234,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;
+    display:flex;align-items:center;gap:18px;
+    padding:12px 20px;
+  }
+  .brand{
+    font-family:var(--serif);font-weight:600;font-size:17px;
+    letter-spacing:-.01em;white-space:nowrap;display:flex;align-items:center;gap:9px;
+  }
+  .brand .heart{color:var(--terra);font-size:13px}
+  .nav-links{
+    display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;
+    margin-left:auto;-webkit-overflow-scrolling:touch;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    font-size:13.5px;font-weight:500;color:var(--ink-soft);
+    padding:7px 12px;border-radius:999px;white-space:nowrap;
+    transition:background .18s,color .18s;
+  }
+  .nav-links a:hover{background:var(--bg-2);color:var(--ink)}
+  .nav-links a.active{background:var(--terra);color:#fff}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:72px 0 64px;
+    background:
+      radial-gradient(900px 420px at 82% -8%, var(--rose-soft) 0%, transparent 60%),
+      radial-gradient(760px 420px at 8% 108%, var(--teal-soft) 0%, transparent 58%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--terra-deep);background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    box-shadow:var(--shadow-sm);
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(2.6rem,7.2vw,4.9rem);
+    line-height:1.02;letter-spacing:-.025em;
+    margin:22px 0 10px;color:var(--ink);
+  }
+  .hero h1 .amp{color:var(--terra);font-style:italic;font-weight:500}
+  .hero .sub{
+    font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--ink-soft);
+    max-width:620px;font-weight:400;
+  }
+  .hero .sub b{color:var(--ink);font-weight:600}
+
+  /* ruta pills */
+  .route{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:30px}
+  .route .city{
+    font-family:var(--mono);font-size:12.5px;font-weight:500;
+    background:var(--surface);border:1px solid var(--line);
+    padding:6px 12px;border-radius:9px;color:var(--ink);box-shadow:var(--shadow-sm);
+  }
+  .route .arr{color:var(--terra);font-size:13px;opacity:.75}
+
+  /* countdown */
+  .countdown{
+    margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:20px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);
+    max-width:560px;
+  }
+  .cd-label{font-size:13px;color:var(--ink-soft);font-weight:500;line-height:1.35}
+  .cd-label b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink);font-weight:600}
+  .cd-grid{display:flex;gap:14px;margin-left:auto}
+  .cd-unit{text-align:center;min-width:48px}
+  .cd-num{font-family:var(--mono);font-weight:600;font-size:30px;color:var(--terra-deep);line-height:1}
+  .cd-u{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-mute);margin-top:6px;font-weight:600}
+
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:56px 0 8px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .sec-ico{
+    flex:none;width:44px;height:44px;border-radius:13px;
+    display:grid;place-items:center;
+    background:var(--terra-soft);color:var(--terra-deep);
+    border:1px solid var(--line);
+  }
+  .sec-ico svg{width:22px;height:22px;stroke-width:1.9}
+  .sec-ico.t-teal{background:var(--teal-soft);color:var(--teal)}
+  .sec-ico.t-gold{background:var(--gold-soft);color:var(--gold)}
+  .sec-ico.t-rose{background:var(--rose-soft);color:var(--rose)}
+  .sec-head h2{
+    font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,3.6vw,2.15rem);
+    letter-spacing:-.02em;line-height:1.08;
+  }
+  .sec-head .kick{font-size:13px;color:var(--ink-mute);font-weight:500;margin-top:2px}
+
+  /* cards & grid */
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card.hover:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .card h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+  .card p{color:var(--ink-soft);font-size:14.5px}
+  .card p + p{margin-top:9px}
+  .muted{color:var(--ink-mute)}
+  .lead{color:var(--ink-soft);max-width:70ch;margin-bottom:24px;font-size:15.5px}
+
+  /* badges */
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    padding:4px 10px;border-radius:999px;border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .b-ok{background:var(--ok-soft);color:#2f6a4e;border-color:#c3e0d1}
+  .b-warn{background:var(--warn-soft);color:#8a5e18;border-color:#ecd8ab}
+  .b-info{background:var(--teal-soft);color:var(--teal);border-color:#c5ddd6}
+  .b-terra{background:var(--terra-soft);color:var(--terra-deep);border-color:#eccdb9}
+  .b-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+
+  /* data rows */
+  .dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14.5px;margin-top:4px}
+  .dl dt{color:var(--ink-mute);font-weight:500;white-space:nowrap}
+  .dl dd{color:var(--ink);font-weight:500}
+  .mono{font-family:var(--mono);font-weight:500}
+  .time{font-family:var(--mono);font-weight:600;color:var(--terra-deep)}
+
+  /* flight card */
+  .flight{display:flex;flex-direction:column;gap:2px}
+  .flight-route{display:flex;align-items:center;gap:14px;margin:8px 0 12px}
+  .fr-pt{text-align:center}
+  .fr-code{font-family:var(--mono);font-weight:600;font-size:22px;color:var(--ink)}
+  .fr-city{font-size:11.5px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+  .fr-line{flex:1;height:1px;background:var(--line);position:relative}
+  .fr-line::after{content:"✈";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);color:var(--terra);font-size:15px;background:var(--surface);padding:0 6px}
+  .fr-line.rev::after{content:"✈";transform:translate(-50%,-55%) scaleX(-1)}
+
+  /* timeline (de un vistazo) */
+  .tl{position:relative;margin-top:8px}
+  .tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--terra),var(--teal))}
+  .tl-item{position:relative;padding:0 0 22px 40px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-dot{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--terra);box-shadow:0 0 0 4px var(--bg)}
+  .tl-item.teal .tl-dot{border-color:var(--teal)}
+  .tl-item.gold .tl-dot{border-color:var(--gold)}
+  .tl-date{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--terra-deep);letter-spacing:.01em}
+  .tl-item.teal .tl-date{color:var(--teal)}
+  .tl-item.gold .tl-date{color:var(--gold)}
+  .tl-title{font-weight:600;font-size:15.5px;margin-top:1px}
+  .tl-desc{font-size:13.5px;color:var(--ink-soft)}
+
+  /* day cards (Madrid) */
+  .day{border-left:3px solid var(--terra);padding-left:0}
+  .day .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .day .tag{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--terra-deep);background:var(--terra-soft);padding:4px 9px;border-radius:7px}
+  .plan{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:11px}
+  .plan li{display:flex;gap:11px;font-size:14.5px;color:var(--ink-soft)}
+  .plan li b{color:var(--ink);font-weight:600}
+  .plan .mt{flex:none;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--teal);background:var(--teal-soft);border-radius:6px;padding:3px 7px;height:fit-content;min-width:62px;text-align:center}
+
+  .note{
+    display:flex;gap:11px;align-items:flex-start;
+    background:var(--warn-soft);border:1px solid #ecd8ab;border-radius:var(--radius-sm);
+    padding:13px 15px;font-size:13.5px;color:#7a5415;margin-top:16px;
+  }
+  .note svg{flex:none;width:17px;height:17px;margin-top:1px;stroke-width:2}
+  .note.info{background:var(--teal-soft);border-color:#c5ddd6;color:#255a50}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{
+    font-size:13.5px;font-weight:500;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink);
+  }
+  .chip b{color:var(--terra-deep)}
+
+  /* lists inside cards */
+  .ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:8px}
+  .ul li{position:relative;padding-left:18px;font-size:14px;color:var(--ink-soft)}
+  .ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--terra)}
+  .ul li b{color:var(--ink);font-weight:600}
+  .ul.teal li::before{background:var(--teal)}
+
+  .subcard-title{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:9px}
+
+  /* europe leg day strip */
+  .legday{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
+  .legday:last-child{border-bottom:none}
+  .legday .ld-date{flex:none;width:92px}
+  .legday .ld-day{font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-mute)}
+  .legday .ld-num{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--terra-deep);line-height:1}
+  .legday .ld-body{flex:1}
+  .legday .ld-body b{font-weight:600;color:var(--ink)}
+  .legday .ld-body p{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+
+  /* apps */
+  .apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .app-cat h4{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--terra-deep);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+  .app-cat.teal h4{color:var(--teal)}
+  .app-cat.gold h4{color:var(--gold)}
+
+  /* packing */
+  .pk-tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+  /* course cta */
+  .cta{
+    background:linear-gradient(120deg,var(--teal) 0%,#27584f 100%);
+    color:#fff;border-radius:var(--radius);padding:30px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    box-shadow:var(--shadow);
+  }
+  .cta h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:#fff}
+  .cta p{color:rgba(255,255,255,.82);font-size:14.5px;margin-top:5px;max-width:46ch}
+  .cta .btn{
+    flex:none;background:#fff;color:var(--teal);font-weight:600;font-size:14.5px;
+    padding:12px 22px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .18s;
+  }
+  .cta .btn:hover{transform:translateY(-2px)}
+  .cta .btn svg{width:17px;height:17px;stroke-width:2}
+
+  /* pendientes checklist */
+  .todo-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .progress{flex:1;min-width:180px;height:9px;background:var(--bg-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--terra),var(--gold));border-radius:999px;transition:width .4s ease}
+  .progress-txt{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+  .todo{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .todo li{
+    display:flex;gap:13px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:14px 16px;cursor:pointer;transition:background .15s,border-color .15s;
+  }
+  .todo li:hover{border-color:var(--terra);background:var(--surface-2)}
+  .todo .box{
+    flex:none;width:21px;height:21px;border-radius:7px;border:2px solid var(--ink-mute);
+    display:grid;place-items:center;margin-top:1px;transition:all .15s;
+  }
+  .todo .box svg{width:13px;height:13px;stroke-width:3;color:#fff;opacity:0}
+  .todo .txt{font-size:14.5px;color:var(--ink);font-weight:500}
+  .todo li.done .box{background:var(--ok);border-color:var(--ok)}
+  .todo li.done .box svg{opacity:1}
+  .todo li.done .txt{color:var(--ink-mute);text-decoration:line-through}
+
+  /* footer */
+  footer{
+    margin-top:64px;padding:44px 0 54px;
+    border-top:1px solid var(--line);
+    background:linear-gradient(180deg,transparent,var(--bg-2));
+    text-align:center;
+  }
+  footer .f-title{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--ink);font-weight:500}
+  footer .f-sub{color:var(--ink-mute);font-size:13.5px;margin-top:8px}
+  footer .heart{color:var(--terra)}
+
+  /* responsive */
+  @media (max-width:860px){
+    .g3{grid-template-columns:1fr 1fr}
+    .apps-grid{grid-template-columns:1fr}
+    .brand .names{display:none}
+  }
+  @media (max-width:620px){
+    .hero{padding:52px 0 48px}
+    section.block{padding:44px 0 4px}
+    .g2,.g3{grid-template-columns:1fr}
+    .countdown{padding:18px}
+    .cd-grid{margin-left:0;width:100%;justify-content:space-between}
+    .cd-num{font-size:26px}
+    .card{padding:18px}
+    .cta{padding:24px 20px}
+    .legday .ld-date{width:72px}
+    .nav-inner{gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="heart">●</span><span class="names">Belén <span style="color:var(--terra);font-style:italic">&amp;</span> Lucho</span></div>
+    <nav class="nav-links" id="navlinks">
+      <a href="#resumen">Resumen</a>
+      <a href="#vuelos">Vuelos</a>
+      <a href="#madrid">Madrid</a>
+      <a href="#lloret">Lloret</a>
+      <a href="#costabrava">Costa Brava</a>
+      <a href="#europa">Berlín + Benelux</a>
+      <a href="#apps">Apps</a>
+      <a href="#valija">Valija</a>
+      <a href="#dinero">Dinero</a>
+      <a href="#pendientes">Pendientes</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Diciembre 2026 — Enero 2027</span>
+    <h1>Belén <span class="amp">&amp;</span> Lucho<br>en Europa</h1>
+    <p class="sub">Casi un mes entre <b>Madrid</b>, <b>Lloret de Mar</b> y la Costa Brava —con una escapada por <b>Berlín y el Benelux</b>— para visitar a la hermana y la sobrina, y arrancar el año nuevo del otro lado del Atlántico.</p>
+
+    <div class="route">
+      <span class="city">Rosario</span><span class="arr">→</span>
+      <span class="city">Madrid</span><span class="arr">→</span>
+      <span class="city">Lloret</span><span class="arr">→</span>
+      <span class="city">Berlín</span><span class="arr">→</span>
+      <span class="city">Colonia</span><span class="arr">→</span>
+      <span class="city">Ámsterdam</span><span class="arr">→</span>
+      <span class="city">Lloret</span><span class="arr">→</span>
+      <span class="city">Rosario</span>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="cd-label">Faltan para el despegue<b>Rosario → Madrid · 30 dic, 00:10</b></div>
+      <div class="cd-grid">
+        <div class="cd-unit"><div class="cd-num" id="cd-d">—</div><div class="cd-u">días</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-h">—</div><div class="cd-u">hs</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-m">—</div><div class="cd-u">min</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-s">—</div><div class="cd-u">seg</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUMEN / TIMELINE -->
+<section class="block" id="resumen">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg></div>
+      <div><h2>De un vistazo</h2><div class="kick">El viaje completo, día por día</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="tl">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">30 DIC</div><div class="tl-title">Vuelo Rosario → Madrid</div><div class="tl-desc">Llegada 15:45. Arranca todo.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">30 DIC – 2 ENE</div><div class="tl-title">Madrid · 3 noches</div><div class="tl-desc">Fin de año en el Barrio de las Letras.</div></div>
+          <div class="tl-item teal"><div class="tl-dot"></div><div class="tl-date">2 ENE</div><div class="tl-title">Tren a Barcelona → Lloret</div><div class="tl-desc">Iryo directo + bus a la Costa Brava.</div></div>
+          <div class="tl-item teal"><div class="tl-dot"></div><div class="tl-date">2 – 14 ENE</div><div class="tl-title">Lloret & Costa Brava</div><div class="tl-desc">Con la hermana (de vacaciones hasta el 10).</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tl">
+          <div class="tl-item gold"><div class="tl-dot"></div><div class="tl-date">14 – 21 ENE</div><div class="tl-title">Escapada: Berlín + Benelux</div><div class="tl-desc">Berlín, Colonia, Ámsterdam y Amberes.</div></div>
+          <div class="tl-item teal"><div class="tl-dot"></div><div class="tl-date">21 – 24 ENE</div><div class="tl-title">Vuelta a Lloret</div><div class="tl-desc">Tiempo con la familia.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">25 ENE</div><div class="tl-title">Lloret → Madrid</div><div class="tl-desc">Pernocte antes del regreso.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">26 ENE</div><div class="tl-title">Vuelo Madrid → Rosario</div><div class="tl-desc">De vuelta a casa.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VUELOS -->
+<section class="block" id="vuelos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 00-3-3L13 8 4.8 6.2a.5.5 0 00-.5.8l3.9 4-2.2 2.2-1.9-.3-1 1 3 2 2 3 1-1-.3-1.9 2.2-2.2 4 3.9a.5.5 0 00.8-.5z"/></svg></div>
+      <div><h2>Vuelos</h2><div class="kick">World2Fly · directos Rosario ⇄ Madrid</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3>Ida</h3><span class="badge b-info b-dot">mié 30/12</span></div>
+        <div class="flight-route">
+          <div class="fr-pt"><div class="fr-code">ROS</div><div class="fr-city">Rosario</div></div>
+          <div class="fr-line"></div>
+          <div class="fr-pt"><div class="fr-code">MAD</div><div class="fr-city">Madrid</div></div>
+        </div>
+        <dl class="dl">
+          <dt>Sale</dt><dd><span class="time">00:10</span></dd>
+          <dt>Llega</dt><dd><span class="time">15:45</span></dd>
+          <dt>Avión</dt><dd>Airbus A350-900</dd>
+        </dl>
+      </div>
+
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3>Vuelta</h3><span class="badge b-info b-dot">mar 26/01</span></div>
+        <div class="flight-route">
+          <div class="fr-pt"><div class="fr-code">MAD</div><div class="fr-city">Madrid</div></div>
+          <div class="fr-line rev"></div>
+          <div class="fr-pt"><div class="fr-code">ROS</div><div class="fr-city">Rosario</div></div>
+        </div>
+        <dl class="dl">
+          <dt>Vuelo</dt><dd class="mono">2W 2075</dd>
+          <dt>Lucho</dt><dd>Asiento <b>18A</b> · ventanilla</dd>
+          <dt>Belén</dt><dd>Asiento <b>18B</b></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span><b>Pago:</b> Tarjeta Global de DolarApp. Las tarjetas de bancos argentinos rebotan en la pasarela europea PayComet de World2Fly.</span>
+    </div>
+  </div>
+</section>
+
+<!-- MADRID -->
+<section class="block" id="madrid">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
+      <div><h2>Madrid</h2><div class="kick">30 dic – 2 ene · fin de año literario</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <div class="subcard-title">Alojamiento</div>
+          <h3>Hostal La Perla Asturiana</h3>
+          <p>Plaza de Santa Cruz 3 — detrás de Plaza Mayor.</p>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <span class="badge b-ok b-dot">3 noches</span>
+          <span class="badge b-info">Recepción 24 h</span>
+          <span class="badge b-warn">Sin ascensor</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card day">
+        <div class="card-top"><h3>Llegada & preúvas</h3><span class="tag">30/12</span></div>
+        <ul class="plan">
+          <li><span class="mt">15:45</span><span>Aterrizan → <b>chip prepago</b> en Barajas (con pasaporte)</span></li>
+          <li><span class="mt">taxi</span><span>Tarifa fija <b>~€33</b> al centro → check-in</span></li>
+          <li><span class="mt">tarde</span><span>Primera vuelta por <b>Sol / Plaza Mayor</b></span></li>
+          <li><span class="mt">noche</span><span><b>Preúvas en la Puerta del Sol</b> — ensayo de campanadas, tranquilo (si llegan con energía)</span></li>
+        </ul>
+      </div>
+
+      <div class="card day">
+        <div class="card-top"><h3>Cultura & Nochevieja</h3><span class="tag">31/12</span></div>
+        <ul class="plan">
+          <li><span class="mt">mañana</span><span>Las dos librerías: desayuno en <b>Mansilla</b> (abre 10) y <b>Cabeza de Chorlito</b> (abre 11, a 5 min). Lavapiés / La Latina.</span></li>
+          <li><span class="mt">mediodía</span><span><b>Matadero Madrid</b> o <b>La Casa Encendida</b></span></li>
+          <li><span class="mt">tarde</span><span><b>Casa Victoria</b> (donde graba Jorge Alemán) + vermut en <b>La Venencia</b> o <b>Café Gijón</b></span></li>
+          <li><span class="mt">noche</span><span><b>Nochevieja en El Secreto de las Letras.</b> Menú I (~€55 pp), opción vegana para Belén confirmada. Las 12 uvas relajados.</span></li>
+        </ul>
+        <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 001.7 3h16.9a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <span>Falta confirmar menú + hora con el restaurante (avisan con 2 días).</span>
+        </div>
+      </div>
+
+      <div class="card day">
+        <div class="card-top"><h3>Día lento / literario</h3><span class="tag">1/1</span></div>
+        <ul class="plan">
+          <li><span class="mt">mañana</span><span>Arranque tardío — todo cerrado</span></li>
+          <li><span class="mt">día</span><span>Paseo por el <b>Barrio de las Letras</b></span></li>
+          <li><span class="mt">almuerzo</span><span>Reservado por <b>TheFork</b></span></li>
+        </ul>
+      </div>
+
+      <div class="card day">
+        <div class="card-top"><h3>Salida a Barcelona</h3><span class="tag">2/1</span></div>
+        <ul class="plan">
+          <li><span class="mt">~6:55</span><span>Checkout + taxi a Atocha</span></li>
+          <li><span class="mt">7:52</span><span><b>Iryo</b> → Barcelona Sants ~10:20</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span><b>Sol en Nochevieja:</b> el acceso a la Puerta del Sol cierra ~21:00 con cupo (~15.000 personas) y el metro de Sol cierra ~18:00. Por eso las uvas van tranqui en Letras.</span>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="subcard-title">Madrid literario y bohemio</div>
+      <div class="grid g3" style="gap:20px;margin-top:4px">
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--terra-deep);margin-bottom:8px">Librerías</h4>
+          <ul class="ul">
+            <li><b>Mansilla</b> — Embajadores 26</li>
+            <li><b>Cabeza de Chorlito</b> — C. de la Ruda 6</li>
+            <li><b>Librería Lasai</b> — Magdalena 11</li>
+            <li>Arrebato · Sin Tarima · Enclave de Libros</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:8px">Bares</h4>
+          <ul class="ul teal">
+            <li><b>La Venencia</b> — vinos de Jerez</li>
+            <li><b>Café Gijón</b> — Paseo de Recoletos</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px">Cultura contemporánea</h4>
+          <ul class="ul">
+            <li>Matadero Madrid</li>
+            <li>La Casa Encendida</li>
+            <li>Casa Victoria</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px">Editorial Comisura es editorial, no librería — rechequear eventos cerca de la fecha.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LLORET / TREN -->
+<section class="block" id="lloret">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico t-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M8 19l-2 3M16 19l2 3M8.5 15h.01M15.5 15h.01"/></svg></div>
+      <div><h2>Madrid → Lloret</h2><div class="kick">Tren directo + bus a la Costa Brava</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3>Tren a Barcelona</h3><span class="badge b-ok b-dot">Reservado</span></div>
+        <div class="flight-route">
+          <div class="fr-pt"><div class="fr-code" style="font-size:16px">Atocha</div><div class="fr-city">Madrid</div></div>
+          <div class="fr-line" style="--c:var(--teal)"></div>
+          <div class="fr-pt"><div class="fr-code" style="font-size:16px">Sants</div><div class="fr-city">Barcelona</div></div>
+        </div>
+        <dl class="dl">
+          <dt>Operador</dt><dd><b>Iryo</b> · sáb 2/1</dd>
+          <dt>Horario</dt><dd><span class="time">7:52</span> → ~10:20 (directo, ~2h30)</dd>
+          <dt>Precio</dt><dd><b>€91</b> los dos</dd>
+        </dl>
+      </div>
+
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3>Barcelona → Lloret</h3><span class="badge b-warn b-dot">A coordinar</span></div>
+        <div class="flight-route">
+          <div class="fr-pt"><div class="fr-code" style="font-size:16px">BCN</div><div class="fr-city">Est. del Nord</div></div>
+          <div class="fr-line" ></div>
+          <div class="fr-pt"><div class="fr-code" style="font-size:16px">Lloret</div><div class="fr-city">Costa Brava</div></div>
+        </div>
+        <dl class="dl">
+          <dt>Transporte</dt><dd>Bus <b>Moventis / Sarfa</b></dd>
+          <dt>Duración</dt><dd>~1h15 – 1h30</dd>
+          <dt>Salida</dt><dd>Estació del Nord</dd>
+        </dl>
+        <p class="muted" style="font-size:13px;margin-top:12px">Coordinar con la hermana: bus o que los pase a buscar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSTA BRAVA -->
+<section class="block" id="costabrava">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico t-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M12 3v6M12 3l3 3M12 3 9 6"/></svg></div>
+      <div><h2>Costa Brava</h2><div class="kick">A planificar con la hermana, ya estando allá</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="subcard-title">Ideas para explorar</div>
+        <div class="chips">
+          <span class="chip">Girona</span>
+          <span class="chip">Tossa de Mar</span>
+          <span class="chip">Besalú</span>
+          <span class="chip">Figueres <b>· Teatre-Museu Dalí</b></span>
+          <span class="chip">Cadaqués <b>· Portlligat</b></span>
+          <span class="chip">Portbou <b>· memorial Walter Benjamin</b></span>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:14px">El memorial de Portbou a Walter Benjamin es obra de Dani Karavan.</p>
+      </div>
+
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Escapada a Sitges</h3><span class="badge b-terra b-dot">pedido de Belén</span></div>
+        <p>Pueblo artístico y bohemio al sur de Barcelona, cuna del Modernismo —museos <b>Cau Ferrat</b> y <b>Maricel</b>.</p>
+        <dl class="dl" style="margin-top:12px">
+          <dt>Tramo 1</dt><dd>Lloret → Barcelona · bus ~1h15</dd>
+          <dt>Tramo 2</dt><dd>Barcelona → Sitges · Rodalies R2, ~40 min</dd>
+          <dt>Plan</dt><dd>Día completo</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EUROPA: BERLIN + BENELUX -->
+<section class="block" id="europa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico t-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div>
+      <div><h2>Escapada: Berlín + Benelux</h2><div class="kick">14 – 21 ene · Berlín · Colonia · Ámsterdam · Amberes</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="subcard-title">Itinerario</div>
+      <div class="legday">
+        <div class="ld-date"><div class="ld-day">Jue</div><div class="ld-num">14</div></div>
+        <div class="ld-body"><b>Lloret → Barcelona → vuelo a Berlín</b><p>Bus hasta BCN y vuelo. Noche 1 de 3 en Berlín.</p></div>
+      </div>
+      <div class="legday">
+        <div class="ld-date"><div class="ld-day">Vie–Sáb</div><div class="ld-num">15·16</div></div>
+        <div class="ld-body"><b>Berlín a fondo</b><p>Dos días completos para la ciudad.</p></div>
+      </div>
+      <div class="legday">
+        <div class="ld-date"><div class="ld-day">Dom</div><div class="ld-num">17</div></div>
+        <div class="ld-body"><b>Tren Berlín → Colonia</b><p>ICE ~4h20. 1 noche. ⚠️ Obras en la línea, puede tardar más.</p></div>
+      </div>
+      <div class="legday">
+        <div class="ld-date"><div class="ld-day">Lun</div><div class="ld-num">18</div></div>
+        <div class="ld-body"><b>Tren Colonia → Ámsterdam</b><p>ICE ~2h40, directo. Noche 1 de 3 en Ámsterdam.</p></div>
+      </div>
+      <div class="legday">
+        <div class="ld-date"><div class="ld-day">Mar</div><div class="ld-num">19</div></div>
+        <div class="ld-body"><b>Ámsterdam</b><p>Día completo en la ciudad.</p></div>
+      </div>
+      <div class="legday">
+        <div class="ld-date"><div class="ld-day">Mié</div><div class="ld-num">20</div></div>
+        <div class="ld-body"><b>Día a Amberes</b><p>Tren directo ~1h10: Plantin-Moretus, Rubens, estación. A dormir de vuelta a Ámsterdam.</p></div>
+      </div>
+      <div class="legday">
+        <div class="ld-date"><div class="ld-day">Jue</div><div class="ld-num">21</div></div>
+        <div class="ld-body"><b>Vuelo Ámsterdam → Barcelona</b><p>~2h → bus a Lloret.</p></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:1.3rem;margin:28px 0 14px">Qué ver — imperdibles</h3>
+    <div class="grid g2">
+      <div class="card hover">
+        <h3 style="color:var(--terra-deep)">Berlín</h3>
+        <ul class="ul">
+          <li>El <b>Muro</b>: Gedenkstätte Berliner Mauer (Bernauer Straße) + <b>East Side Gallery</b></li>
+          <li>Puerta de Brandeburgo + <b>Reichstag</b> (reservar)</li>
+          <li>Memorial del Holocausto + Topografía del Terror</li>
+          <li>Isla de los Museos / <b>Neues Museum</b> (Nefertiti; Pergamon en obras)</li>
+          <li>Kreuzberg/Neukölln · Prenzlauer Berg · Hackescher Markt</li>
+          <li><b>Berliner Ensemble</b> (Brecht) · Hamburger Bahnhof</li>
+        </ul>
+      </div>
+      <div class="card hover">
+        <h3 style="color:var(--teal)">Colonia</h3>
+        <ul class="ul teal">
+          <li><b>Catedral</b> (Dom) + casco antiguo junto al Rin</li>
+          <li><b>Museo Ludwig</b> — arte moderno</li>
+          <li><b>Kolumba</b> — arquitectura de Zumthor</li>
+          <li>Cervecería de <b>Kölsch</b></li>
+        </ul>
+      </div>
+      <div class="card hover">
+        <h3 style="color:var(--terra-deep)">Ámsterdam</h3>
+        <ul class="ul">
+          <li><b>Rijksmuseum</b> y <b>Van Gogh</b> (reservar)</li>
+          <li><b>Casa de Ana Frank</b> (reservar con mucha anticipación)</li>
+          <li>Canales + barrio <b>Jordaan</b> · Begijnhof · Casa de Rembrandt</li>
+          <li>Librerías: Athenaeum, American Book Center</li>
+          <li>Cafés "bruin"</li>
+        </ul>
+      </div>
+      <div class="card hover">
+        <h3 style="color:var(--gold)">Amberes <span style="font-size:13px;font-weight:500;color:var(--ink-mute)">· día</span></h3>
+        <ul class="ul">
+          <li><b>Museo Plantin-Moretus</b> ⭐ la imprenta más antigua (para Belén)</li>
+          <li><b>Estación Central</b></li>
+          <li>Catedral (Rubens) · Casa de Rubens (verificar si reabrió)</li>
+          <li>Casco antiguo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <div class="subcard-title">Dónde dormir — zonas</div>
+        <ul class="ul">
+          <li><b>Berlín:</b> Mitte (céntrico; candidato: Karl-Liebknecht-Str. 32a, pegado a Alexanderplatz). Alt.: Prenzlauer Berg, Kreuzberg.</li>
+          <li><b>Colonia:</b> Altstadt, cerca de catedral y estación. Alt.: Belgisches Viertel.</li>
+          <li><b>Ámsterdam:</b> Jordaan o De Pijp. Evitar De Wallen. Cerca de Centraal (día a Amberes + Schiphol).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="subcard-title">Cómo reservar</div>
+        <ul class="ul teal">
+          <li><b>Vuelos:</b> BCN→Berlín (Vueling/Ryanair/easyJet) y Ámsterdam→BCN (KLM/Transavia/Vueling). Enero = temporada baja.</li>
+          <li><b>Trenes DB:</b> tarifas <b>Sparpreis</b> desde ~€20 (suben) → reservar en bahn.de / DB Navigator cuanto antes.</li>
+          <li><b>Costo aprox.:</b> ~€130–280 por persona los cuatro tramos de tren. Pago en euros con la Tarjeta Global.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 001.7 3h16.9a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <span><b>Obras Berlín–Hannover</b> (oct 2026 – dic 2027): afectan al ICE Berlín→Colonia. Chequear el horario del día 17 en bahn.de. Con valijas de 10 kg, elegir tarifa de vuelo que incluya el bolso de cabina.</span>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section class="block" id="apps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg></div>
+      <div><h2>Apps</h2><div class="kick">Lo que tiene que estar en el celu</div></div>
+    </div>
+
+    <div class="apps-grid">
+      <div class="card app-cat">
+        <h4><span class="badge b-terra" style="padding:2px 8px">1</span> Imprescindibles</h4>
+        <ul class="ul">
+          <li>Google Maps <b>(mapas offline)</b></li>
+          <li>WhatsApp</li>
+          <li>World2Fly</li>
+          <li>DolarApp / ARQ + bancos (Galicia, Santander, Santa Fe)</li>
+          <li>App de tren (Iryo / Trainline / Omio)</li>
+        </ul>
+      </div>
+      <div class="card app-cat teal">
+        <h4><span class="badge b-info" style="padding:2px 8px">2</span> Muy útiles</h4>
+        <ul class="ul teal">
+          <li>Citymapper / Moovit</li>
+          <li>Cabify / FREE NOW</li>
+          <li>Omio / Moventis (bus a Lloret)</li>
+          <li>Booking / Airbnb / Despegar</li>
+          <li>TheFork · Civitatis / GetYourGuide</li>
+          <li>Google Translate (inglés offline) · Drive</li>
+        </ul>
+      </div>
+      <div class="card app-cat gold">
+        <h4><span class="badge b-warn" style="padding:2px 8px">3</span> Datos / conectividad</h4>
+        <ul class="ul">
+          <li>Repiten lo del 2025: <b>chip prepago de turista</b> comprado allá.</li>
+          <li>En la UE funciona en todos los países por el <b>"roam like at home"</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALIJA -->
+<section class="block" id="valija">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico t-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4a2 2 0 012-2h4a2 2 0 012 2v3M8 11v6M16 11v6"/></svg></div>
+      <div><h2>Valija</h2><div class="kick">10 kg · invierno · en capas</div></div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <h3 style="font-size:1.1rem">Para los dos</h3>
+        <p class="muted" style="font-size:12.5px;margin-bottom:6px">se reparten quién lo carga</p>
+        <ul class="ul">
+          <li>Pasaportes + escaneos (celu y Drive)</li>
+          <li>Reservas / pasajes + voucher del seguro</li>
+          <li>Tarjeta Global + 1-2 de respaldo + efectivo en euros</li>
+          <li>Adaptador de enchufe europeo</li>
+          <li>Powerbank, cargadores, auriculares</li>
+          <li>Botiquín (analgésico, antigripal, estómago, curitas, labial, crema, medicación personal con receta)</li>
+          <li>Mochila de día, botella, bolsa ropa sucia, candadito, paraguas chico</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.1rem">Lucho</h3>
+        <ul class="ul teal" style="margin-top:14px">
+          <li>Tapado (puesto en el avión)</li>
+          <li>2 pantalones · 5-6 remeras · 2-3 buzos</li>
+          <li>Primera capa térmica</li>
+          <li>Ropa interior / medias 7-8 días · pijama</li>
+          <li>Bufanda / gorro / guantes</li>
+          <li>Algo arreglado para el 31</li>
+          <li>Zapatillas impermeables + un par presentable · neceser</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.1rem">Belén</h3>
+        <ul class="ul" style="margin-top:14px">
+          <li>Tapado · 2-3 "abajos" · 5-6 tops · 2-3 buzos</li>
+          <li>Térmica</li>
+          <li>Ropa interior / medias 7-8 días · pijama</li>
+          <li>Bufanda / gorro / guantes</li>
+          <li>Outfit de fin de año</li>
+          <li>Zapatillas impermeables + presentable · neceser</li>
+          <li><b>Libreta + libro</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pk-tips">
+      <span class="chip">Lo más pesado va <b>puesto en el avión</b></span>
+      <span class="chip">Líquidos <b>≤100 ml</b> si es de cabina</span>
+      <span class="chip">Lavan <b>a mitad de viaje</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- DINERO -->
+<section class="block" id="dinero">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+      <div><h2>Dinero, pagos y seguro</h2><div class="kick">Listo antes de salir</div></div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card hover">
+        <div class="subcard-title">Seguro</div>
+        <h3 style="font-size:1.15rem">GO! Assistance</h3>
+        <p>Plan <b>Nomads</b> · MMG USD 150.000 · repatriación hasta 150.000. Para los dos.</p>
+      </div>
+      <div class="card hover">
+        <div class="subcard-title">Pagos</div>
+        <h3 style="font-size:1.15rem">Tarjeta Global</h3>
+        <p>La de DolarApp funciona. Las tarjetas de bancos argentinos pueden rebotar en pasarelas europeas.</p>
+      </div>
+      <div class="card hover">
+        <div class="subcard-title">Antes de salir</div>
+        <h3 style="font-size:1.15rem">Checklist rápido</h3>
+        <p>Activar / avisar las tarjetas para el exterior. Llevar algo de efectivo en euros para el día 1.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURSO DE INGLES -->
+<section class="block" id="ingles">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h3>Curso de inglés para viajeros</h3>
+        <p>Lectura + habla, intensivo. Para repasar antes de aterrizar en Berlín y Ámsterdam.</p>
+      </div>
+      <a class="btn" href="https://claude.ai/artifact/727RwDoMyyYMaiJ8sxABvv" target="_blank" rel="noopener">Abrir el curso
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PENDIENTES -->
+<section class="block" id="pendientes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+      <div><h2>Pendientes</h2><div class="kick">Se marcan solos — quedan guardados en este navegador</div></div>
+    </div>
+
+    <div class="todo-head">
+      <div class="progress"><div class="progress-bar" id="pbar"></div></div>
+      <div class="progress-txt" id="ptxt">0 / 7</div>
+    </div>
+
+    <ul class="todo" id="todo">
+      <li data-id="t1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Reservar la escapada: vuelos BCN→Berlín (14/1) y Ámsterdam→BCN (21/1); trenes Berlín-Colonia-Ámsterdam (+ ida/vuelta a Amberes); alojamiento en Berlín, Colonia y Ámsterdam.</span></li>
+      <li data-id="t2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Confirmar la reserva de El Secreto de las Letras (menú + hora, con 2 días de aviso).</span></li>
+      <li data-id="t3"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Coordinar con la hermana el tramo Barcelona → Lloret del día 2.</span></li>
+      <li data-id="t4"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Reservar por TheFork el almuerzo del 1/1.</span></li>
+      <li data-id="t5"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Rechequear eventos de editoriales independientes en Madrid cerca de la fecha.</span></li>
+      <li data-id="t6"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Planificar la Costa Brava con la hermana (ya estando allá).</span></li>
+      <li data-id="t7"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Preguntar en el hostal si guardan equipaje.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-title">Buen viaje, Belén <span class="heart">&amp;</span> Lucho</div>
+    <div class="f-sub">Rosario → Europa → Rosario · Diciembre 2026 – Enero 2027</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- Countdown ---- */
+  var target = new Date("2026-12-30T00:10:00-03:00").getTime();
+  var el = {d:document.getElementById("cd-d"),h:document.getElementById("cd-h"),m:document.getElementById("cd-m"),s:document.getElementById("cd-s")};
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      var box = document.getElementById("countdown");
+      if(box){ box.querySelector(".cd-grid").innerHTML = '<div style="font-family:var(--serif);font-size:22px;color:var(--terra-deep);font-weight:600">¡Ya están en viaje! ✈</div>'; }
+      clearInterval(timer);
+      return;
+    }
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    if(el.d) el.d.textContent = d;
+    if(el.h) el.h.textContent = pad(h);
+    if(el.m) el.m.textContent = pad(m);
+    if(el.s) el.s.textContent = pad(s);
+  }
+  tick();
+  var timer = setInterval(tick,1000);
+
+  /* ---- Checklist con persistencia ---- */
+  var KEY = "belu-europa-pendientes-v1";
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ saved = {}; }
+  var items = Array.prototype.slice.call(document.querySelectorAll("#todo li"));
+  var pbar = document.getElementById("pbar");
+  var ptxt = document.getElementById("ptxt");
+
+  function render(){
+    var done = 0;
+    items.forEach(function(li){
+      if(saved[li.dataset.id]){ li.classList.add("done"); done++; }
+      else { li.classList.remove("done"); }
+    });
+    var pct = items.length ? Math.round(done/items.length*100) : 0;
+    if(pbar) pbar.style.width = pct + "%";
+    if(ptxt) ptxt.textContent = done + " / " + items.length;
+  }
+  items.forEach(function(li){
+    li.addEventListener("click", function(){
+      var id = li.dataset.id;
+      saved[id] = !saved[id];
+      try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){}
+      render();
+    });
+  });
+  render();
+
+  /* ---- Nav activo según scroll ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var map = {};
+  links.forEach(function(a){
+    var id = a.getAttribute("href").slice(1);
+    var sec = document.getElementById(id);
+    if(sec) map[id] = {link:a, sec:sec};
+  });
+  if("IntersectionObserver" in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){ l.classList.remove("active"); });
+          var active = map[en.target.id];
+          if(active){
+            active.link.classList.add("active");
+            active.link.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+          }
+        }
+      });
+    }, {rootMargin:"-45% 0px -50% 0px", threshold:0});
+    Object.keys(map).forEach(function(id){ obs.observe(map[id].sec); });
+  }
+})();
+</script>
+</body>
+</html>
