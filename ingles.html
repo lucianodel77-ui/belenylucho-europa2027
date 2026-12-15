@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inglés Intensivo para Viajeros</title>
+<style>
+  :root{
+    --paper:#faf7f1; --card:#ffffff; --ink:#2a2824; --muted:#6b655c;
+    --accent:#0f766e; --accent2:#c2560f; --line:#e9e2d6;
+    --read:#1d4ed8; --speak:#0f766e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 80px}
+  header.top{padding:26px 0 10px;border-bottom:2px solid var(--line);margin-bottom:20px}
+  h1{font-size:1.9rem;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:1rem;margin:0}
+  .lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+  h2{font-size:1.25rem;margin:30px 0 10px;letter-spacing:-.01em;border-left:4px solid var(--accent);padding-left:10px}
+  h3{font-size:1.02rem;margin:16px 0 6px;color:var(--accent)}
+  p{margin:8px 0}
+  ul{margin:8px 0 8px 2px;padding-left:20px}
+  li{margin:4px 0}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:20px;color:#fff;vertical-align:middle;margin-left:6px}
+  .b-read{background:var(--read)} .b-speak{background:var(--speak)}
+  details.day{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+  details.day>summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  details.day>summary::-webkit-details-marker{display:none}
+  details.day>summary::after{content:"+";margin-left:auto;color:var(--accent);font-weight:700;font-size:1.3rem}
+  details.day[open]>summary::after{content:"\2013"}
+  .daynum{background:var(--accent);color:#fff;border-radius:9px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+  .daybody{padding:2px 18px 18px}
+  .obj{background:#f3efe6;border-radius:10px;padding:8px 12px;font-size:.95rem;margin:4px 0 12px}
+  .phrase{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .phrase:last-child{border-bottom:none}
+  .en{font-weight:600}
+  .pron{color:var(--accent2);font-style:italic;font-size:.92rem;white-space:nowrap}
+  .es{color:var(--muted);font-size:.92rem;margin-left:auto}
+  .dialog{background:#f6f8f7;border-left:3px solid var(--speak);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  .dialog .a{color:#0f766e;font-weight:700} .dialog .b{color:#c2560f;font-weight:700}
+  .task{background:#fff6ee;border:1px solid #f1d9c2;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  .task b{color:var(--accent2)}
+  .guide .phrase .es{margin-left:0}
+  .cheat{columns:2;column-gap:26px}
+  .cheat .phrase{break-inside:avoid;display:block}
+  .cheat .en{display:inline} .cheat .es{display:block;margin-left:0}
+  .tipbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  footer{margin-top:40px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:520px){.cheat{columns:1}.es{margin-left:0;flex-basis:100%}}
+  kbd{background:#efe9dd;border-radius:5px;padding:1px 6px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Inglés Intensivo para Viajeros ✈️</h1>
+  <p class="sub">Nivel básico · 30–45 min por día · lectura + habla · 14 módulos</p>
+</header>
+
+<div class="lead">
+  <p style="margin-top:0"><strong>La meta:</strong> que en pocas semanas puedas <em>defenderte hablando</em> en situaciones reales de viaje (aeropuerto, hotel, restaurante, calle, emergencias), aunque tu inglés arranque básico. No buscamos perfección: buscamos que te animes y te entiendan.</p>
+  <p style="margin-bottom:0"><strong>Cómo está pensado:</strong> un módulo por día. Cada día tiene un objetivo claro, vocabulario y frases para <span class="badge b-read">leer</span>, un mini-diálogo y una <span class="badge b-speak">tarea de habla</span>. Hacelo en orden y tildá mentalmente cada día: en 14 días terminás el núcleo del curso.</p>
+</div>
+
+<h2>Cómo usar este curso (el método)</h2>
+<div class="tipbox">
+  <p style="margin-top:0">Para soltar la lengua, lo que funciona de verdad es <strong>hablar en voz alta</strong>, no solo leer. Cada día:</p>
+  <ul>
+    <li><strong>Leé</strong> el vocabulario y las frases una vez, entendiendo el sentido.</li>
+    <li><strong>Repetí en voz alta</strong> cada frase 3 veces, mirando la pronunciación entre corchetes.</li>
+    <li><strong>Shadowing:</strong> leé el mini-diálogo imitando el ritmo, como si fueras un actor.</li>
+    <li><strong>Grabate</strong> con el celular diciendo las frases del día y escuchate. Te vas a sorprender de cuánto mejorás solo con oírte.</li>
+    <li><strong>Hacé la tarea de habla.</strong> Es lo que convierte el "sé la frase" en "la puedo decir".</li>
+  </ul>
+  <p style="margin-bottom:0"><strong>Para no abandonar a mitad de camino:</strong> poné una alarma a la misma hora todos los días, hacé <em>un solo</em> módulo (no te adelantes), y date por satisfecho al terminarlo. Un repaso de 5 minutos del día anterior antes de arrancar el nuevo y listo. Constancia &gt; intensidad.</p>
+</div>
+
+<h2>Guía rápida de pronunciación (para hispanohablantes)</h2>
+<div class="tipbox guide">
+  <p style="margin-top:0">Los corchetes de este curso son una <em>aproximación</em> leída en español. Lo que más se nota si venís del español:</p>
+  <div class="phrase"><span class="en">th (think)</span><span class="pron">lengua entre los dientes, soplando</span></div>
+  <div class="phrase"><span class="en">th (this)</span><span class="pron">igual pero con voz, como una "d" suave</span></div>
+  <div class="phrase"><span class="en">h (hello)</span><span class="pron">"j" suave y soplada [jelóu], nunca muda</span></div>
+  <div class="phrase"><span class="en">v (very)</span><span class="pron">dientes sobre el labio; no es "b" [véri]</span></div>
+  <div class="phrase"><span class="en">sh (ship)</span><span class="pron">"sh" largo, distinto de "ch" (chip)</span></div>
+  <div class="phrase"><span class="en">s + consonante</span><span class="pron">NO le pongas "e" delante: Spain = [spéin], no [espéin]</span></div>
+  <div class="phrase"><span class="en">consonante final</span><span class="pron">pronunciala: cold, and, bag (no la comas)</span></div>
+  <div class="phrase"><span class="en">acento de la palabra</span><span class="pron">cae fuerte en una sílaba: hoTEL, aiRPORT</span></div>
+  <p style="margin-bottom:0">Tip de oro: hablá <strong>un poco más lento</strong> y marcá bien el final de cada palabra. Te van a entender muchísimo mejor que si corrés.</p>
+</div>
+
+<h2>Plan de 14 días</h2>
+
+<details class="day" open>
+  <summary><span class="daynum">1</span> Supervivencia mínima y cortesía</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: saludar, ser cortés y poder decir "no entiendo / ¿habla español?".</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">Hello / Hi</span><span class="pron">[jelóu / jái]</span><span class="es">Hola</span></div>
+    <div class="phrase"><span class="en">Good morning / afternoon / evening</span><span class="pron">[gud mórnin / afternún / ívnin]</span><span class="es">Buen día / tardes / noches</span></div>
+    <div class="phrase"><span class="en">Please</span><span class="pron">[plíis]</span><span class="es">Por favor</span></div>
+    <div class="phrase"><span class="en">Thank you / Thanks</span><span class="pron">[zénk iu / zénks]</span><span class="es">Gracias</span></div>
+    <div class="phrase"><span class="en">You're welcome</span><span class="pron">[iór uélcom]</span><span class="es">De nada</span></div>
+    <div class="phrase"><span class="en">Excuse me</span><span class="pron">[ekskiús mi]</span><span class="es">Disculpe / permiso</span></div>
+    <div class="phrase"><span class="en">I'm sorry</span><span class="pron">[áim sóri]</span><span class="es">Lo siento / perdón</span></div>
+    <div class="phrase"><span class="en">Do you speak Spanish?</span><span class="pron">[du iu spíik spánish]</span><span class="es">¿Habla español?</span></div>
+    <div class="phrase"><span class="en">I don't understand</span><span class="pron">[ái dont anderstánd]</span><span class="es">No entiendo</span></div>
+    <div class="phrase"><span class="en">Can you repeat, please?</span><span class="pron">[can iu ripít plíis]</span><span class="es">¿Puede repetir?</span></div>
+    <div class="phrase"><span class="en">Sorry, I don't speak much English</span><span class="pron">[sóri, ái dont spíik mach ínglish]</span><span class="es">Perdón, no hablo mucho inglés</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Hi! Good morning.<br>
+      <span class="b">B:</span> Good morning. Sorry, I don't speak much English.<br>
+      <span class="a">A:</span> No problem. Do you need help?<br>
+      <span class="b">B:</span> Yes, please. Thank you!
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Decí las 11 frases en voz alta 3 veces. Después grabate diciendo: <em>"Sorry, I don't speak much English. Do you speak Spanish?"</em> y escuchate.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">2</span> Presentarte y saludar</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: decir tu nombre, de dónde sos y presentar a tu pareja.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">My name is Lucho</span><span class="pron">[mái néim is...]</span><span class="es">Me llamo Lucho</span></div>
+    <div class="phrase"><span class="en">What's your name?</span><span class="pron">[uáts iór néim]</span><span class="es">¿Cómo te llamás?</span></div>
+    <div class="phrase"><span class="en">Nice to meet you</span><span class="pron">[náis tu mít iu]</span><span class="es">Mucho gusto</span></div>
+    <div class="phrase"><span class="en">I'm from Argentina</span><span class="pron">[áim from aryentína]</span><span class="es">Soy de Argentina</span></div>
+    <div class="phrase"><span class="en">Where are you from?</span><span class="pron">[uér ar iu from]</span><span class="es">¿De dónde sos?</span></div>
+    <div class="phrase"><span class="en">How are you?</span><span class="pron">[jáu ar iu]</span><span class="es">¿Cómo estás?</span></div>
+    <div class="phrase"><span class="en">I'm fine, thanks. And you?</span><span class="pron">[áim fáin zénks, and iu]</span><span class="es">Bien, gracias. ¿Y vos?</span></div>
+    <div class="phrase"><span class="en">This is my partner</span><span class="pron">[dis is mái pártner]</span><span class="es">Esta es mi pareja</span></div>
+    <div class="phrase"><span class="en">See you later / Bye</span><span class="pron">[si iu léiter / bái]</span><span class="es">Hasta luego / Chau</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Hi, what's your name?<br>
+      <span class="b">B:</span> My name is Lucho. Nice to meet you.<br>
+      <span class="a">A:</span> Nice to meet you too. Where are you from?<br>
+      <span class="b">B:</span> I'm from Argentina. This is my partner.
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Presentate completo en voz alta: nombre, de dónde sos y "nice to meet you". Repetilo hasta que te salga sin leer.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">3</span> Números, horas y precios</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: entender y decir números, la hora y cuánto cuesta algo.</div>
+    <h3>Números <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">1–10</span><span class="pron">[uán, tu, zri, for, fáiv, six, séven, éit, náin, ten]</span></div>
+    <div class="phrase"><span class="en">11–15</span><span class="pron">[iléven, tuélv, zertín, fortín, fiftín]</span></div>
+    <div class="phrase"><span class="en">20 / 30 / 40 / 50</span><span class="pron">[tuénti, zérti, fórti, fífti]</span></div>
+    <div class="phrase"><span class="en">100 / 1000</span><span class="pron">[uán jándred / uán záusand]</span></div>
+    <h3>Frases clave</h3>
+    <div class="phrase"><span class="en">How much is it?</span><span class="pron">[jáu mach is it]</span><span class="es">¿Cuánto cuesta?</span></div>
+    <div class="phrase"><span class="en">It's ten euros</span><span class="pron">[its ten iúros]</span><span class="es">Son diez euros</span></div>
+    <div class="phrase"><span class="en">What time is it?</span><span class="pron">[uát táim is it]</span><span class="es">¿Qué hora es?</span></div>
+    <div class="phrase"><span class="en">At what time?</span><span class="pron">[at uát táim]</span><span class="es">¿A qué hora?</span></div>
+    <div class="phrase"><span class="en">It's nine o'clock</span><span class="pron">[its náin oclóc]</span><span class="es">Son las nueve</span></div>
+    <div class="phrase"><span class="en">Half past ten</span><span class="pron">[jaf past ten]</span><span class="es">Diez y media</span></div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Contá del 1 al 20 en voz alta. Después decí 5 precios inventados ("It's twelve euros", etc.) y 3 horas.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">4</span> En el aeropuerto</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: hacer el check-in y moverte por el aeropuerto.</div>
+    <h3>Palabras clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">check-in / boarding pass / gate</span><span class="pron">[chékin / bórdin pas / guéit]</span><span class="es">check-in / tarjeta de embarque / puerta</span></div>
+    <div class="phrase"><span class="en">flight / delayed / luggage</span><span class="pron">[fláit / diléid / láguich]</span><span class="es">vuelo / demorado / equipaje</span></div>
+    <div class="phrase"><span class="en">window / aisle seat</span><span class="pron">[uíndou / áil sit]</span><span class="es">asiento de ventanilla / pasillo</span></div>
+    <h3>Frases clave</h3>
+    <div class="phrase"><span class="en">Where is the check-in?</span><span class="pron">[uér is de chékin]</span><span class="es">¿Dónde es el check-in?</span></div>
+    <div class="phrase"><span class="en">I have one bag to check</span><span class="pron">[ái jav uán bag tu chek]</span><span class="es">Tengo una valija para despachar</span></div>
+    <div class="phrase"><span class="en">What's the gate number?</span><span class="pron">[uáts de guéit námber]</span><span class="es">¿Cuál es la puerta?</span></div>
+    <div class="phrase"><span class="en">Is the flight on time?</span><span class="pron">[is de fláit on táim]</span><span class="es">¿El vuelo sale en hora?</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Hello, your passport, please.<br>
+      <span class="b">B:</span> Here you are. I have one bag to check.<br>
+      <span class="a">A:</span> Window or aisle seat?<br>
+      <span class="b">B:</span> Window, please. What's the gate number?
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Hacé de vos en el mostrador: dale tu pasaporte, pedí ventanilla y preguntá la puerta, en voz alta.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">5</span> Migraciones y aduana</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: pasar el control de migraciones tranquilo.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">I'm here on holiday / for tourism</span><span class="pron">[áim jíar on jólidei]</span><span class="es">Estoy de vacaciones / turismo</span></div>
+    <div class="phrase"><span class="en">I'm visiting family</span><span class="pron">[áim vísitin fámili]</span><span class="es">Vengo a visitar familia</span></div>
+    <div class="phrase"><span class="en">For about three weeks</span><span class="pron">[for abáut zri uíks]</span><span class="es">Por unas tres semanas</span></div>
+    <div class="phrase"><span class="en">I'm staying in Madrid</span><span class="pron">[áim stéin in madríd]</span><span class="es">Me alojo en Madrid</span></div>
+    <div class="phrase"><span class="en">Here's my return ticket</span><span class="pron">[jíars mái ritérn tíket]</span><span class="es">Acá está mi pasaje de vuelta</span></div>
+    <div class="phrase"><span class="en">Nothing to declare</span><span class="pron">[názin tu dicléar]</span><span class="es">Nada para declarar</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> What's the purpose of your trip?<br>
+      <span class="b">B:</span> I'm here on holiday. I'm visiting family.<br>
+      <span class="a">A:</span> How long are you staying?<br>
+      <span class="b">B:</span> For about three weeks.
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Respondé en voz alta las 3 preguntas típicas: motivo del viaje, cuánto tiempo, dónde te alojás.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">6</span> Transporte: taxi, tren, metro, bus</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: comprar boletos y tomar transporte.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">One ticket to the center, please</span><span class="pron">[uán tíket tu de sénter plíis]</span><span class="es">Un boleto al centro, por favor</span></div>
+    <div class="phrase"><span class="en">Two tickets, please</span><span class="pron">[tu tíkets plíis]</span><span class="es">Dos boletos</span></div>
+    <div class="phrase"><span class="en">How much is it to the airport?</span><span class="pron">[jáu mach is it tu di érport]</span><span class="es">¿Cuánto cuesta al aeropuerto?</span></div>
+    <div class="phrase"><span class="en">Does this bus go to…?</span><span class="pron">[das dis bas góu tu]</span><span class="es">¿Este bus va a…?</span></div>
+    <div class="phrase"><span class="en">Which platform?</span><span class="pron">[uích plátform]</span><span class="es">¿Qué andén?</span></div>
+    <div class="phrase"><span class="en">Stop here, please</span><span class="pron">[stop jíar plíis]</span><span class="es">Pare acá, por favor</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Hi, how much is it to the center?<br>
+      <span class="b">B:</span> About fifteen euros.<br>
+      <span class="a">A:</span> Okay. Stop here, please. Thank you!
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Simulá un taxi: pedí ir al centro, preguntá el precio y decí "stop here, please".</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">7</span> Pedir direcciones</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: preguntar cómo llegar y entender la respuesta.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">Excuse me, where is the station?</span><span class="pron">[ekskiús mi, uér is de stéishon]</span><span class="es">Disculpe, ¿dónde está la estación?</span></div>
+    <div class="phrase"><span class="en">How do I get to…?</span><span class="pron">[jáu du ái guet tu]</span><span class="es">¿Cómo llego a…?</span></div>
+    <div class="phrase"><span class="en">Go straight</span><span class="pron">[góu stréit]</span><span class="es">Seguí derecho</span></div>
+    <div class="phrase"><span class="en">Turn left / right</span><span class="pron">[tern left / ráit]</span><span class="es">Doblá a la izquierda / derecha</span></div>
+    <div class="phrase"><span class="en">It's near / far</span><span class="pron">[its níar / far]</span><span class="es">Está cerca / lejos</span></div>
+    <div class="phrase"><span class="en">Is it far from here?</span><span class="pron">[is it far from jíar]</span><span class="es">¿Está lejos de acá?</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Excuse me, how do I get to the museum?<br>
+      <span class="b">B:</span> Go straight and turn left. It's near.<br>
+      <span class="a">A:</span> Thank you very much!
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Preguntá en voz alta cómo llegar a 3 lugares (station, hotel, bathroom) y repetí las indicaciones.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">8</span> En el hotel / alojamiento</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: hacer el check-in y pedir cosas básicas.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">I have a reservation</span><span class="pron">[ái jav a reservéishon]</span><span class="es">Tengo una reserva</span></div>
+    <div class="phrase"><span class="en">Under the name Reynoso</span><span class="pron">[ánder de néim...]</span><span class="es">A nombre de Reynoso</span></div>
+    <div class="phrase"><span class="en">What time is check-out?</span><span class="pron">[uát táim is chékaut]</span><span class="es">¿A qué hora es el check-out?</span></div>
+    <div class="phrase"><span class="en">What's the wifi password?</span><span class="pron">[uáts de uáifai pásuord]</span><span class="es">¿Cuál es la clave del wifi?</span></div>
+    <div class="phrase"><span class="en">Is breakfast included?</span><span class="pron">[is brékfast inclúded]</span><span class="es">¿El desayuno está incluido?</span></div>
+    <div class="phrase"><span class="en">There's a problem with the room</span><span class="pron">[ders a próblem uíz de rum]</span><span class="es">Hay un problema con la habitación</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Hello, I have a reservation under the name Reynoso.<br>
+      <span class="b">B:</span> Welcome! Here's your key. Breakfast is at eight.<br>
+      <span class="a">A:</span> Thank you. What's the wifi password?
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Hacé el check-in en voz alta: decí tu reserva, pedí la clave del wifi y preguntá por el desayuno.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">9</span> En el restaurante</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: pedir comida, aclarar preferencias y pagar.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">A table for two, please</span><span class="pron">[a téibol for tu plíis]</span><span class="es">Una mesa para dos</span></div>
+    <div class="phrase"><span class="en">Can I see the menu?</span><span class="pron">[can ái si de méniu]</span><span class="es">¿Me trae el menú?</span></div>
+    <div class="phrase"><span class="en">I'd like this one, please</span><span class="pron">[áid láik dis uán plíis]</span><span class="es">Quisiera este, por favor</span></div>
+    <div class="phrase"><span class="en">Water, please</span><span class="pron">[uóter plíis]</span><span class="es">Agua, por favor</span></div>
+    <div class="phrase"><span class="en">Without onion, please</span><span class="pron">[uizáut ónion plíis]</span><span class="es">Sin cebolla, por favor</span></div>
+    <div class="phrase"><span class="en">The bill, please</span><span class="pron">[de bil plíis]</span><span class="es">La cuenta, por favor</span></div>
+    <div class="phrase"><span class="en">It was delicious</span><span class="pron">[it uós dilíshes]</span><span class="es">Estuvo riquísimo</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Hi, a table for two, please.<br>
+      <span class="b">B:</span> Sure. Here's the menu.<br>
+      <span class="a">A:</span> I'd like this one, and water, please.<br>
+      <span class="b">B:</span> Of course!
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Pedí una mesa, elegí un plato ("I'd like this one") y pedí la cuenta, todo en voz alta.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">10</span> Compras y pagar</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: comprar, preguntar precio/talle y pagar.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">How much is this?</span><span class="pron">[jáu mach is dis]</span><span class="es">¿Cuánto cuesta esto?</span></div>
+    <div class="phrase"><span class="en">I'm just looking, thanks</span><span class="pron">[áim yast lúkin zénks]</span><span class="es">Solo estoy mirando, gracias</span></div>
+    <div class="phrase"><span class="en">Can I try it on?</span><span class="pron">[can ái trái it on]</span><span class="es">¿Me lo puedo probar?</span></div>
+    <div class="phrase"><span class="en">Do you have a bigger size?</span><span class="pron">[du iu jav a bíguer sáis]</span><span class="es">¿Tiene un talle más grande?</span></div>
+    <div class="phrase"><span class="en">Do you take cards?</span><span class="pron">[du iu téik cards]</span><span class="es">¿Aceptan tarjeta?</span></div>
+    <div class="phrase"><span class="en">Can I have the receipt?</span><span class="pron">[can ái jav de risít]</span><span class="es">¿Me da el ticket?</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Excuse me, how much is this?<br>
+      <span class="b">B:</span> It's twenty euros.<br>
+      <span class="a">A:</span> Can I try it on? And do you take cards?
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Preguntá el precio de 3 cosas y practicá "Do you take cards?" hasta que te salga natural.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">11</span> Emergencias y salud</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: pedir ayuda, ir a la farmacia o al médico.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">Can you help me?</span><span class="pron">[can iu jelp mi]</span><span class="es">¿Me puede ayudar?</span></div>
+    <div class="phrase"><span class="en">Where's the pharmacy?</span><span class="pron">[uérs de fármasi]</span><span class="es">¿Dónde hay una farmacia?</span></div>
+    <div class="phrase"><span class="en">I don't feel well</span><span class="pron">[ái dont fíil uél]</span><span class="es">No me siento bien</span></div>
+    <div class="phrase"><span class="en">I need a doctor</span><span class="pron">[ái níid a dóctor]</span><span class="es">Necesito un médico</span></div>
+    <div class="phrase"><span class="en">It hurts here</span><span class="pron">[it jerts jíar]</span><span class="es">Me duele acá</span></div>
+    <div class="phrase"><span class="en">I lost my passport</span><span class="pron">[ái lost mái pásport]</span><span class="es">Perdí mi pasaporte</span></div>
+    <div class="phrase"><span class="en">Please call the police</span><span class="pron">[plíis col de polís]</span><span class="es">Por favor llame a la policía</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Excuse me, can you help me? I don't feel well.<br>
+      <span class="b">B:</span> Of course. Do you need a doctor?<br>
+      <span class="a">A:</span> Yes, please. Where's the pharmacy?
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Practicá, con calma y claro, "Can you help me? I need a doctor" y "I lost my passport". Son las que querés que salgan solas bajo presión.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">12</span> Wifi, SIM y lo práctico</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: resolver conexión y servicios.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">Is there free wifi here?</span><span class="pron">[is der fri uáifai jíar]</span><span class="es">¿Hay wifi gratis acá?</span></div>
+    <div class="phrase"><span class="en">What's the password?</span><span class="pron">[uáts de pásuord]</span><span class="es">¿Cuál es la clave?</span></div>
+    <div class="phrase"><span class="en">I need a SIM card</span><span class="pron">[ái níid a sim card]</span><span class="es">Necesito un chip/SIM</span></div>
+    <div class="phrase"><span class="en">With data, please</span><span class="pron">[uíz déita plíis]</span><span class="es">Con datos, por favor</span></div>
+    <div class="phrase"><span class="en">Where can I charge my phone?</span><span class="pron">[uér can ái chars mái fóun]</span><span class="es">¿Dónde puedo cargar el celular?</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Hi, is there free wifi here?<br>
+      <span class="b">B:</span> Yes. The password is on the table.<br>
+      <span class="a">A:</span> Great, thank you!
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Pedí wifi y la clave en voz alta, y practicá "I need a SIM card with data, please".</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">13</span> Charlar un poco más</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: dar tu opinión y mantener una charla simple.</div>
+    <h3>Frases clave <span class="badge b-read">leer</span></h3>
+    <div class="phrase"><span class="en">I really like this city</span><span class="pron">[ái ríli láik dis síti]</span><span class="es">Me gusta mucho esta ciudad</span></div>
+    <div class="phrase"><span class="en">I don't like…</span><span class="pron">[ái dont láik]</span><span class="es">No me gusta…</span></div>
+    <div class="phrase"><span class="en">Can you recommend a place to eat?</span><span class="pron">[can iu recoménd a pléis tu it]</span><span class="es">¿Me recomendás un lugar para comer?</span></div>
+    <div class="phrase"><span class="en">What do you do?</span><span class="pron">[uát du iu du]</span><span class="es">¿A qué te dedicás?</span></div>
+    <div class="phrase"><span class="en">Really? That's great!</span><span class="pron">[ríli? dats gréit]</span><span class="es">¿En serio? ¡Qué bueno!</span></div>
+    <div class="phrase"><span class="en">It was nice talking to you</span><span class="pron">[it uós náis tókin tu iu]</span><span class="es">Fue un gusto charlar</span></div>
+    <div class="dialog">
+      <span class="a">A:</span> Do you like Madrid?<br>
+      <span class="b">B:</span> Yes, I really like this city! Can you recommend a place to eat?<br>
+      <span class="a">A:</span> Sure, there's a great place near here.
+    </div>
+    <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Armá 3 frases sobre vos: qué te gusta, a qué te dedicás, de dónde sos. Decilas de corrido.</div>
+  </div>
+</details>
+
+<details class="day">
+  <summary><span class="daynum">14</span> Repaso y simulacros (role-play)</summary>
+  <div class="daybody">
+    <div class="obj">🎯 Objetivo: juntar todo en situaciones completas.</div>
+    <p>Hoy no hay vocabulario nuevo: <strong>actuás</strong> las situaciones de memoria. Hacé cada escena en voz alta (ideal con tu pareja, uno hace de local):</p>
+    <ul>
+      <li>🛫 <strong>Aeropuerto:</strong> check-in + migraciones.</li>
+      <li>🚕 <strong>Taxi:</strong> ir al centro y pagar.</li>
+      <li>🏨 <strong>Hotel:</strong> check-in + pedir wifi.</li>
+      <li>🍽️ <strong>Restaurante:</strong> mesa, pedir, pagar.</li>
+      <li>🧭 <strong>Calle:</strong> pedir cómo llegar a un lugar.</li>
+    </ul>
+    <div class="task"><b>Tarea final <span class="badge b-speak">hablar</span></b> — Hacé una conversación completa <b>conmigo (Claude)</b>: pedime "Practiquemos la llegada al hotel, hacé de recepcionista" y respondé en inglés. Te sigo el juego y te corrijo con suavidad.</div>
+  </div>
+</details>
+
+<h2>Chuleta: frases de supervivencia 🆘</h2>
+<p>Para tener a mano en el momento (captura de pantalla y listo):</p>
+<div class="tipbox cheat">
+  <div class="phrase"><span class="en">Do you speak Spanish?</span><span class="es">¿Habla español?</span></div>
+  <div class="phrase"><span class="en">I don't understand</span><span class="es">No entiendo</span></div>
+  <div class="phrase"><span class="en">Can you repeat, please?</span><span class="es">¿Puede repetir?</span></div>
+  <div class="phrase"><span class="en">Slower, please</span><span class="es">Más despacio, por favor</span></div>
+  <div class="phrase"><span class="en">How do you say… in English?</span><span class="es">¿Cómo se dice… en inglés?</span></div>
+  <div class="phrase"><span class="en">Thank you very much</span><span class="es">Muchas gracias</span></div>
+  <div class="phrase"><span class="en">Excuse me</span><span class="es">Disculpe / permiso</span></div>
+  <div class="phrase"><span class="en">Where is the bathroom?</span><span class="es">¿Dónde está el baño?</span></div>
+  <div class="phrase"><span class="en">How much is it?</span><span class="es">¿Cuánto cuesta?</span></div>
+  <div class="phrase"><span class="en">Do you take cards?</span><span class="es">¿Aceptan tarjeta?</span></div>
+  <div class="phrase"><span class="en">The bill, please</span><span class="es">La cuenta, por favor</span></div>
+  <div class="phrase"><span class="en">Can you help me?</span><span class="es">¿Me puede ayudar?</span></div>
+  <div class="phrase"><span class="en">I need a doctor</span><span class="es">Necesito un médico</span></div>
+  <div class="phrase"><span class="en">I lost my…</span><span class="es">Perdí mi…</span></div>
+  <div class="phrase"><span class="en">Call the police, please</span><span class="es">Llame a la policía</span></div>
+  <div class="phrase"><span class="en">One moment, please</span><span class="es">Un momento, por favor</span></div>
+  <div class="phrase"><span class="en">I'm lost</span><span class="es">Estoy perdido</span></div>
+  <div class="phrase"><span class="en">Is it far?</span><span class="es">¿Está lejos?</span></div>
+  <div class="phrase"><span class="en">No problem</span><span class="es">No hay problema</span></div>
+  <div class="phrase"><span class="en">Sorry!</span><span class="es">¡Perdón!</span></div>
+</div>
+
+<h2>Practicá conmigo 🗣️</h2>
+<div class="tipbox">
+  <p style="margin-top:0">La parte de <strong>habla</strong> rinde el triple si la practicás con alguien. Usame a mí para eso. Copiá y pegá cosas como:</p>
+  <ul>
+    <li><kbd>Hacé de mozo en un restaurante y charlemos en inglés. Corregime los errores.</kbd></li>
+    <li><kbd>Hacé de oficial de migraciones y preguntame lo típico, en inglés.</kbd></li>
+    <li><kbd>Dame 5 preguntas de small talk en inglés y esperá mis respuestas.</kbd></li>
+    <li><kbd>Tomame un mini-examen del Día 6 (transporte).</kbd></li>
+    <li><kbd>¿Cómo se pronuncia "aisle seat"? Explicámelo fácil.</kbd></li>
+  </ul>
+  <p style="margin-bottom:0">Te respondo en inglés simple, te corrijo con cariño y te doy la versión bien dicha. Cuanto más me hablás, más soltás la lengua.</p>
+</div>
+
+<footer>
+  Inglés Intensivo para Viajeros · hecho para tu viaje a España (dic 2026 – ene 2027).<br>
+  Un módulo por día, en voz alta, sin apuro. ¡Vos podés! 💪
+</footer>
+
+</div>
+</body>
+</html>
