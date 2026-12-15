@@ -3,85 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inglés Intensivo para Viajeros</title>
+<title>Curso de Inglés para Viajeros · Belén y Lucho</title>
+<meta name="claude:search" content="Curso interactivo de inglés para viajeros, nivel básico, en 14 módulos diarios. Cada día trae vocabulario, pronunciación aproximada, un mini-diálogo y una tarea de habla. Incluye botón de escuchar cada frase (voz del navegador), una práctica de pronunciación con micrófono que reconoce la voz y da un veredicto, barra de progreso, modo de autoevaluación que oculta el español, un quiz de repaso con puntaje y una chuleta de supervivencia. Parte del sitio del viaje a Europa de Belén y Lucho; estilo cálido y editorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#faf7f1; --card:#ffffff; --ink:#2a2824; --muted:#6b655c;
-    --accent:#0f766e; --accent2:#c2560f; --line:#e9e2d6;
-    --read:#1d4ed8; --speak:#0f766e;
+    --bg:#faf4ea; --bg-2:#f3e9d9; --surface:#fffdf9; --surface-2:#fbf6ec;
+    --ink:#2c2320; --ink-soft:#6f6155; --ink-mute:#a89a8b;
+    --line:#e7dccb; --line-soft:#f0e7d7;
+    --terra:#d2693f; --terra-deep:#b8552f; --terra-soft:#f6e2d6;
+    --teal:#2f6b60; --teal-soft:#dcebe6;
+    --gold:#c98f33; --gold-soft:#f6ebcf;
+    --ok:#4e8d6e; --ok-soft:#dcede4;
+    --err:#c0443a; --err-soft:#f6ddd9;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --sans:"DM Sans",system-ui,-apple-system,sans-serif;
+    --serif:"Fraunces",Georgia,serif;
+    --radius:16px; --radius-sm:11px;
+    --shadow:0 1px 2px rgba(44,35,32,.04),0 10px 30px -12px rgba(44,35,32,.14);
+    --shadow-sm:0 1px 2px rgba(44,35,32,.05),0 4px 14px -8px rgba(44,35,32,.12);
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.55;-webkit-text-size-adjust:100%}
-  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 80px}
-  header.top{padding:26px 0 10px;border-bottom:2px solid var(--line);margin-bottom:20px}
-  h1{font-size:1.9rem;margin:0 0 6px;letter-spacing:-.02em}
-  .sub{color:var(--muted);font-size:1rem;margin:0}
-  .lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
-  h2{font-size:1.25rem;margin:30px 0 10px;letter-spacing:-.01em;border-left:4px solid var(--accent);padding-left:10px}
-  h3{font-size:1.02rem;margin:16px 0 6px;color:var(--accent)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--terra);color:#fff}
+  a{color:var(--terra-deep)}
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+  /* ---- top bar ---- */
+  .bar{position:sticky;top:0;z-index:100;background:rgba(250,244,234,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .back{font-size:13.5px;font-weight:600;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+  .back:hover{color:var(--terra-deep)}
+  .back svg{width:15px;height:15px;stroke-width:2.2}
+  .bar-prog{display:flex;align-items:center;gap:9px;flex:1;min-width:150px}
+  .progress{flex:1;min-width:90px;height:8px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--terra),var(--gold));transition:width .4s ease}
+  .progress-txt{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+  .bar-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .toggle{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;user-select:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .toggle input{accent-color:var(--terra);width:15px;height:15px;cursor:pointer}
+  .toggle.on{background:var(--terra-soft);color:var(--terra-deep);border-color:#eccdb9}
+  .rate{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+  .rate input{width:72px;accent-color:var(--teal)}
+
+  /* ---- header ---- */
+  header.top{padding:40px 0 10px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--terra-deep);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;box-shadow:var(--shadow-sm)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;letter-spacing:-.025em;margin:16px 0 8px}
+  .sub{color:var(--ink-soft);font-size:1.02rem;max-width:56ch}
+
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.35rem,3.4vw,1.8rem);letter-spacing:-.02em;margin:40px 0 14px}
+  h3{font-size:.95rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin:16px 0 8px}
   p{margin:8px 0}
-  ul{margin:8px 0 8px 2px;padding-left:20px}
-  li{margin:4px 0}
-  .badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:20px;color:#fff;vertical-align:middle;margin-left:6px}
-  .b-read{background:var(--read)} .b-speak{background:var(--speak)}
-  details.day{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
-  details.day>summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+
+  .lead,.tipbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:16px 0;box-shadow:var(--shadow-sm)}
+  .lead p:first-child,.tipbox p:first-child{margin-top:0}
+  .lead p:last-child,.tipbox p:last-child{margin-bottom:0}
+  ul{margin:8px 0 8px;padding-left:20px}
+  li{margin:5px 0;color:var(--ink-soft)}
+  li b,li strong{color:var(--ink)}
+  b,strong{font-weight:600}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+  .b-read{background:var(--teal-soft);color:var(--teal)}
+  .b-speak{background:var(--terra-soft);color:var(--terra-deep)}
+
+  /* ---- day accordions ---- */
+  details.day{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;overflow:hidden;box-shadow:var(--shadow-sm)}
+  details.day>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:12px}
   details.day>summary::-webkit-details-marker{display:none}
-  details.day>summary::after{content:"+";margin-left:auto;color:var(--accent);font-weight:700;font-size:1.3rem}
+  details.day>summary::after{content:"+";margin-left:auto;color:var(--terra);font-weight:600;font-size:1.4rem;line-height:1}
   details.day[open]>summary::after{content:"\2013"}
-  .daynum{background:var(--accent);color:#fff;border-radius:9px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
-  .daybody{padding:2px 18px 18px}
-  .obj{background:#f3efe6;border-radius:10px;padding:8px 12px;font-size:.95rem;margin:4px 0 12px}
-  .phrase{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  details.day.done>summary{color:var(--ink-mute)}
+  .daynum{flex:none;background:var(--terra);color:#fff;border-radius:9px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.9rem;font-weight:600}
+  details.day.done .daynum{background:var(--ok)}
+  .daynum .chk{display:none}
+  details.day.done .daynum .num{display:none}
+  details.day.done .daynum .chk{display:block;width:15px;height:15px;stroke-width:3}
+  .daybody{padding:0 18px 18px}
+  .obj{background:var(--gold-soft);border-radius:var(--radius-sm);padding:9px 13px;font-size:.95rem;color:#7a5a16;margin:4px 0 14px}
+
+  .phrase{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;padding:8px 0;border-bottom:1px dashed var(--line)}
   .phrase:last-child{border-bottom:none}
+  .listen{flex:none;align-self:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--teal);display:inline-grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+  .listen:hover{background:var(--teal);color:#fff}
+  .listen:active{transform:scale(.92)}
+  .listen.playing{background:var(--teal);color:#fff;animation:pulse 1s ease-in-out infinite}
+  .listen svg{width:15px;height:15px;stroke-width:2}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,107,96,.4)}50%{box-shadow:0 0 0 5px rgba(47,107,96,0)}}
   .en{font-weight:600}
-  .pron{color:var(--accent2);font-style:italic;font-size:.92rem;white-space:nowrap}
-  .es{color:var(--muted);font-size:.92rem;margin-left:auto}
-  .dialog{background:#f6f8f7;border-left:3px solid var(--speak);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
-  .dialog .a{color:#0f766e;font-weight:700} .dialog .b{color:#c2560f;font-weight:700}
-  .task{background:#fff6ee;border:1px solid #f1d9c2;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.95rem}
-  .task b{color:var(--accent2)}
+  .pron{color:var(--terra-deep);font-style:italic;font-size:.9rem;white-space:nowrap}
+  .es{color:var(--ink-soft);font-size:.9rem;margin-left:auto;text-align:right}
+  /* autoevaluación: ocultar español */
+  body.hide-es .daybody .es,body.hide-es .cheat .es{color:transparent;background:var(--line-soft);border-radius:6px;cursor:pointer;min-width:44px;position:relative;transition:color .15s,background .15s}
+  body.hide-es .daybody .es::after,body.hide-es .cheat .es::after{content:"ver";position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-mute);font-size:.74rem;font-weight:600;font-style:normal}
+  body.hide-es .daybody .es.reveal,body.hide-es .cheat .es.reveal{color:var(--ink-soft);background:transparent}
+  body.hide-es .daybody .es.reveal::after,body.hide-es .cheat .es.reveal::after{display:none}
+
+  .dialog{background:var(--surface-2);border-left:3px solid var(--teal);border-radius:10px;padding:11px 14px;margin:12px 0;font-size:.95rem}
+  .dialog .line{display:flex;gap:8px;align-items:baseline;padding:2px 0}
+  .dialog .a{color:var(--teal);font-weight:700;flex:none}
+  .dialog .b{color:var(--terra-deep);font-weight:700;flex:none}
+  .dialog .dlisten{margin-top:8px}
+  .btn-sm{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s,transform .1s}
+  .btn-sm:hover{border-color:var(--teal);background:var(--surface-2)}
+  .btn-sm:active{transform:scale(.97)}
+  .btn-sm svg{width:14px;height:14px;stroke-width:2}
+  .btn-sm.playing{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+  .task{background:var(--terra-soft);border:1px solid #eccdb9;border-radius:var(--radius-sm);padding:11px 14px;margin:12px 0;font-size:.95rem;color:#6e3a22}
+  .task b{color:var(--terra-deep)}
+
+  .day-complete{margin-top:14px;display:flex;justify-content:flex-end}
+  .mark{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink-soft);transition:all .15s}
+  .mark:hover{border-color:var(--ok)}
+  .mark .box{width:18px;height:18px;border-radius:6px;border:2px solid var(--ink-mute);display:grid;place-items:center;transition:all .15s}
+  .mark .box svg{width:11px;height:11px;stroke-width:3;color:#fff;opacity:0}
+  details.day.done .mark{background:var(--ok-soft);border-color:var(--ok);color:#2f6a4e}
+  details.day.done .mark .box{background:var(--ok);border-color:var(--ok)}
+  details.day.done .mark .box svg{opacity:1}
+
+  /* pronunciation guide */
   .guide .phrase .es{margin-left:0}
-  .cheat{columns:2;column-gap:26px}
-  .cheat .phrase{break-inside:avoid;display:block}
-  .cheat .en{display:inline} .cheat .es{display:block;margin-left:0}
-  .tipbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
-  footer{margin-top:40px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line);padding-top:16px}
-  @media (max-width:520px){.cheat{columns:1}.es{margin-left:0;flex-basis:100%}}
-  kbd{background:#efe9dd;border-radius:5px;padding:1px 6px;font-size:.85rem}
+  .guide .pron{white-space:normal}
+
+  /* cheat sheet */
+  .cheat .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+  .cheat .phrase{padding:7px 0}
+  .cheat .en{display:block}
+  .cheat .es{margin-left:0;text-align:left;display:block;font-size:.85rem}
+
+  /* quiz */
+  .quiz-q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:12px 0;box-shadow:var(--shadow-sm)}
+  .quiz-q .q{font-weight:600;margin-bottom:12px;font-size:1rem}
+  .quiz-q .q .n{font-family:var(--mono);color:var(--terra);font-size:.85rem;margin-right:6px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{text-align:left;background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:.95rem;font-weight:500;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s;font-family:var(--sans)}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt:disabled{cursor:default}
+  .opt.correct{background:var(--ok-soft);border-color:var(--ok);color:#2f6a4e;font-weight:600}
+  .opt.wrong{background:var(--err-soft);border-color:var(--err);color:var(--err)}
+  .quiz-score{position:sticky;bottom:12px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.95rem;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--shadow);margin:16px 0}
+  .quiz-score .retry{background:#fff;color:var(--ink);border:none;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.85rem;cursor:pointer;font-family:var(--sans)}
+  .quiz-score.win{background:var(--ok)}
+
+  /* recorder */
+  .rec-select,.rec-input{width:100%;font-family:var(--sans);font-size:.95rem;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0}
+  .rec-select:focus,.rec-input:focus{outline:none;border-color:var(--teal)}
+  .rec-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+  .btn-rec{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14px;font-weight:600;background:var(--terra);color:#fff;border:none;border-radius:999px;padding:11px 20px;cursor:pointer;transition:background .15s,transform .1s}
+  .btn-rec:hover{background:var(--terra-deep)}
+  .btn-rec:active{transform:scale(.97)}
+  .btn-rec:disabled{background:var(--ink-mute);cursor:not-allowed}
+  .btn-rec svg{width:16px;height:16px;stroke-width:2}
+  @keyframes recpulse{0%,100%{box-shadow:0 0 0 0 rgba(192,68,58,.45)}50%{box-shadow:0 0 0 8px rgba(192,68,58,0)}}
+  .btn-rec.rec-on{background:var(--err);animation:recpulse 1s ease-in-out infinite}
+  .rec-result{border-radius:10px;padding:12px 15px;margin:10px 0 4px;font-size:.95rem;font-weight:500}
+  .rec-result.ok{background:var(--ok-soft);color:#2f6a4e;border:1px solid #c3e0d1}
+  .rec-result.warn{background:var(--gold-soft);color:#7a5a16;border:1px solid #ecd8ab}
+  .rec-result.err{background:var(--err-soft);color:var(--err);border:1px solid #e9c3bd}
+  .rec-result.info{background:var(--teal-soft);color:var(--teal);border:1px solid #c5ddd6}
+  .rec-foot{font-size:.82rem;color:var(--ink-mute);margin-bottom:0;margin-top:10px}
+  kbd{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:.85rem;font-family:var(--sans);display:inline-block}
+  .copyline{display:flex;align-items:flex-start;gap:8px;margin:7px 0}
+  .copyline kbd{flex:1}
+  .copybtn{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);display:grid;place-items:center;cursor:pointer;transition:all .15s}
+  .copybtn:hover{border-color:var(--terra);color:var(--terra-deep)}
+  .copybtn svg{width:14px;height:14px;stroke-width:2}
+  .copybtn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+
+  .nojs-note{background:var(--gold-soft);border:1px solid #ecd8ab;border-radius:var(--radius-sm);padding:10px 14px;font-size:.88rem;color:#7a5a16;margin:10px 0}
+
+  footer{margin-top:44px;padding:28px 0 56px;border-top:1px solid var(--line);text-align:center;color:var(--ink-mute);font-size:.85rem}
+  footer .heart{color:var(--terra)}
+
+  @media (max-width:560px){
+    .cheat .grid{grid-template-columns:1fr}
+    .es{margin-left:0;flex-basis:100%;text-align:left}
+    .bar-prog{order:3;width:100%;flex-basis:100%}
+    header.top{padding:28px 0 6px}
+  }
 </style>
 </head>
 <body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver al itinerario</a>
+    <div class="bar-prog">
+      <div class="progress"><div class="progress-bar" id="pbar"></div></div>
+      <span class="progress-txt" id="ptxt">0 / 14</span>
+    </div>
+    <div class="bar-ctrl">
+      <label class="toggle" id="hideToggle"><input type="checkbox" id="hideEs"> Ocultar español</label>
+      <span class="rate">🔊 <input type="range" id="rate" min="0.6" max="1" step="0.05" value="0.85" title="Velocidad de la voz"></span>
+    </div>
+  </div>
+</div>
+
 <div class="wrap">
 
 <header class="top">
-  <h1>Inglés Intensivo para Viajeros ✈️</h1>
-  <p class="sub">Nivel básico · 30–45 min por día · lectura + habla · 14 módulos</p>
+  <span class="eyebrow">✈️ Nivel básico · 14 módulos</span>
+  <h1>Inglés para viajeros</h1>
+  <p class="sub">Un módulo por día, 30–45 min, lectura + habla. En dos semanas podés defenderte hablando en el aeropuerto, el hotel, el restaurante y la calle. No buscamos perfección: que te animes y te entiendan.</p>
 </header>
 
+<div class="nojs-note" id="jsWarn" style="display:none">Para los botones de escuchar, el progreso y el quiz, activá JavaScript en tu navegador.</div>
+<div class="nojs-note" id="ttsWarn" style="display:none">⚠️ Tu navegador no tiene voz incorporada, así que los botones 🔊 no van a sonar. Igual podés usar la pronunciación entre corchetes. (En el celular, Chrome o Safari suelen tener voz.)</div>
+
 <div class="lead">
-  <p style="margin-top:0"><strong>La meta:</strong> que en pocas semanas puedas <em>defenderte hablando</em> en situaciones reales de viaje (aeropuerto, hotel, restaurante, calle, emergencias), aunque tu inglés arranque básico. No buscamos perfección: buscamos que te animes y te entiendan.</p>
-  <p style="margin-bottom:0"><strong>Cómo está pensado:</strong> un módulo por día. Cada día tiene un objetivo claro, vocabulario y frases para <span class="badge b-read">leer</span>, un mini-diálogo y una <span class="badge b-speak">tarea de habla</span>. Hacelo en orden y tildá mentalmente cada día: en 14 días terminás el núcleo del curso.</p>
+  <p><strong>Cómo está pensado:</strong> cada día tiene un objetivo claro, vocabulario y frases para <span class="badge b-read">leer</span>, un mini-diálogo y una <span class="badge b-speak">tarea de habla</span>. Hacelo en orden y marcá cada día como completado: la barra de arriba te muestra cuánto llevás.</p>
+  <p><strong>Nuevo:</strong> tocá el botón <strong>🔊</strong> al lado de cada frase para escucharla en inglés. Subí o bajá la velocidad desde la barra. Y si querés autoevaluarte, activá <strong>"Ocultar español"</strong>: tocás cada frase para revelar la traducción.</p>
 </div>
 
 <h2>Cómo usar este curso (el método)</h2>
 <div class="tipbox">
-  <p style="margin-top:0">Para soltar la lengua, lo que funciona de verdad es <strong>hablar en voz alta</strong>, no solo leer. Cada día:</p>
+  <p>Para soltar la lengua, lo que funciona de verdad es <strong>hablar en voz alta</strong>, no solo leer. Cada día:</p>
   <ul>
     <li><strong>Leé</strong> el vocabulario y las frases una vez, entendiendo el sentido.</li>
-    <li><strong>Repetí en voz alta</strong> cada frase 3 veces, mirando la pronunciación entre corchetes.</li>
-    <li><strong>Shadowing:</strong> leé el mini-diálogo imitando el ritmo, como si fueras un actor.</li>
+    <li><strong>Escuchá</strong> con el botón 🔊 y <strong>repetí en voz alta</strong> cada frase 3 veces, imitando lo que oís.</li>
+    <li><strong>Shadowing:</strong> escuchá el mini-diálogo imitando el ritmo, como si fueras un actor.</li>
     <li><strong>Grabate</strong> con el celular diciendo las frases del día y escuchate. Te vas a sorprender de cuánto mejorás solo con oírte.</li>
     <li><strong>Hacé la tarea de habla.</strong> Es lo que convierte el "sé la frase" en "la puedo decir".</li>
   </ul>
-  <p style="margin-bottom:0"><strong>Para no abandonar a mitad de camino:</strong> poné una alarma a la misma hora todos los días, hacé <em>un solo</em> módulo (no te adelantes), y date por satisfecho al terminarlo. Un repaso de 5 minutos del día anterior antes de arrancar el nuevo y listo. Constancia &gt; intensidad.</p>
+  <p><strong>Para no abandonar:</strong> poné una alarma a la misma hora todos los días, hacé <em>un solo</em> módulo, y date por satisfecho al terminarlo. Un repaso de 5 minutos del día anterior antes de arrancar el nuevo y listo. Constancia &gt; intensidad.</p>
 </div>
 
-<h2>Guía rápida de pronunciación (para hispanohablantes)</h2>
+<h2>Guía rápida de pronunciación</h2>
 <div class="tipbox guide">
-  <p style="margin-top:0">Los corchetes de este curso son una <em>aproximación</em> leída en español. Lo que más se nota si venís del español:</p>
+  <p>Los corchetes de este curso son una <em>aproximación</em> leída en español. Lo que más se nota si venís del español:</p>
   <div class="phrase"><span class="en">th (think)</span><span class="pron">lengua entre los dientes, soplando</span></div>
   <div class="phrase"><span class="en">th (this)</span><span class="pron">igual pero con voz, como una "d" suave</span></div>
   <div class="phrase"><span class="en">h (hello)</span><span class="pron">"j" suave y soplada [jelóu], nunca muda</span></div>
@@ -90,13 +245,28 @@
   <div class="phrase"><span class="en">s + consonante</span><span class="pron">NO le pongas "e" delante: Spain = [spéin], no [espéin]</span></div>
   <div class="phrase"><span class="en">consonante final</span><span class="pron">pronunciala: cold, and, bag (no la comas)</span></div>
   <div class="phrase"><span class="en">acento de la palabra</span><span class="pron">cae fuerte en una sílaba: hoTEL, aiRPORT</span></div>
-  <p style="margin-bottom:0">Tip de oro: hablá <strong>un poco más lento</strong> y marcá bien el final de cada palabra. Te van a entender muchísimo mejor que si corrés.</p>
+  <p><strong>Tip de oro:</strong> hablá <strong>un poco más lento</strong> y marcá bien el final de cada palabra. Te van a entender muchísimo mejor que si corrés.</p>
+</div>
+
+<h2>Probá tu pronunciación 🎤</h2>
+<div class="tipbox rec">
+  <p style="margin-top:0">Elegí una frase (o escribí la tuya), escuchá cómo suena y después grabá tu voz: te digo si se te <strong>entendió</strong> bien.</p>
+  <select id="recSelect" class="rec-select" aria-label="Frase para practicar"></select>
+  <input id="recText" class="rec-input" type="text" placeholder="…o escribí una palabra o frase en inglés" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="rec-actions">
+    <button id="recModel" class="btn-sm" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg> Escuchar modelo</button>
+    <button id="recStart" class="btn-rec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></svg> <span class="lbl">Grabar y comparar</span></button>
+  </div>
+  <div id="recResult" class="rec-result" hidden></div>
+  <div id="recUnsupported" class="nojs-note" style="display:none">Este navegador no permite el reconocimiento de voz. Probá desde <b>Chrome</b> (Android/PC) o <b>Safari</b> (iPhone), en el sitio publicado.</div>
+  <p class="rec-foot">Funciona en el <b>sitio publicado</b> (no en esta vista previa), con Chrome o Safari, y pide permiso del micrófono la primera vez. Te dice si se te <em>entendió</em> —buena señal de que tu pronunciación se entiende—, no corrige el acento fino.</p>
 </div>
 
 <h2>Plan de 14 días</h2>
+<div id="days">
 
-<details class="day" open>
-  <summary><span class="daynum">1</span> Supervivencia mínima y cortesía</summary>
+<details class="day" data-day="1" open>
+  <summary><span class="daynum"><span class="num">1</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Supervivencia mínima y cortesía</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: saludar, ser cortés y poder decir "no entiendo / ¿habla español?".</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -112,17 +282,18 @@
     <div class="phrase"><span class="en">Can you repeat, please?</span><span class="pron">[can iu ripít plíis]</span><span class="es">¿Puede repetir?</span></div>
     <div class="phrase"><span class="en">Sorry, I don't speak much English</span><span class="pron">[sóri, ái dont spíik mach ínglish]</span><span class="es">Perdón, no hablo mucho inglés</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Hi! Good morning.<br>
-      <span class="b">B:</span> Good morning. Sorry, I don't speak much English.<br>
-      <span class="a">A:</span> No problem. Do you need help?<br>
-      <span class="b">B:</span> Yes, please. Thank you!
+      <div class="line"><span class="a">A:</span><span>Hi! Good morning.</span></div>
+      <div class="line"><span class="b">B:</span><span>Good morning. Sorry, I don't speak much English.</span></div>
+      <div class="line"><span class="a">A:</span><span>No problem. Do you need help?</span></div>
+      <div class="line"><span class="b">B:</span><span>Yes, please. Thank you!</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Decí las 11 frases en voz alta 3 veces. Después grabate diciendo: <em>"Sorry, I don't speak much English. Do you speak Spanish?"</em> y escuchate.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">2</span> Presentarte y saludar</summary>
+<details class="day" data-day="2">
+  <summary><span class="daynum"><span class="num">2</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Presentarte y saludar</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: decir tu nombre, de dónde sos y presentar a tu pareja.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -136,24 +307,25 @@
     <div class="phrase"><span class="en">This is my partner</span><span class="pron">[dis is mái pártner]</span><span class="es">Esta es mi pareja</span></div>
     <div class="phrase"><span class="en">See you later / Bye</span><span class="pron">[si iu léiter / bái]</span><span class="es">Hasta luego / Chau</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Hi, what's your name?<br>
-      <span class="b">B:</span> My name is Lucho. Nice to meet you.<br>
-      <span class="a">A:</span> Nice to meet you too. Where are you from?<br>
-      <span class="b">B:</span> I'm from Argentina. This is my partner.
+      <div class="line"><span class="a">A:</span><span>Hi, what's your name?</span></div>
+      <div class="line"><span class="b">B:</span><span>My name is Lucho. Nice to meet you.</span></div>
+      <div class="line"><span class="a">A:</span><span>Nice to meet you too. Where are you from?</span></div>
+      <div class="line"><span class="b">B:</span><span>I'm from Argentina. This is my partner.</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Presentate completo en voz alta: nombre, de dónde sos y "nice to meet you". Repetilo hasta que te salga sin leer.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">3</span> Números, horas y precios</summary>
+<details class="day" data-day="3">
+  <summary><span class="daynum"><span class="num">3</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Números, horas y precios</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: entender y decir números, la hora y cuánto cuesta algo.</div>
     <h3>Números <span class="badge b-read">leer</span></h3>
-    <div class="phrase"><span class="en">1–10</span><span class="pron">[uán, tu, zri, for, fáiv, six, séven, éit, náin, ten]</span></div>
-    <div class="phrase"><span class="en">11–15</span><span class="pron">[iléven, tuélv, zertín, fortín, fiftín]</span></div>
-    <div class="phrase"><span class="en">20 / 30 / 40 / 50</span><span class="pron">[tuénti, zérti, fórti, fífti]</span></div>
-    <div class="phrase"><span class="en">100 / 1000</span><span class="pron">[uán jándred / uán záusand]</span></div>
+    <div class="phrase"><span class="en">One two three four five six seven eight nine ten</span><span class="pron">[uán, tu, zri, for, fáiv, six, séven, éit, náin, ten]</span><span class="es">1 a 10</span></div>
+    <div class="phrase"><span class="en">Eleven twelve thirteen fourteen fifteen</span><span class="pron">[iléven, tuélv, zertín, fortín, fiftín]</span><span class="es">11 a 15</span></div>
+    <div class="phrase"><span class="en">Twenty thirty forty fifty</span><span class="pron">[tuénti, zérti, fórti, fífti]</span><span class="es">20 / 30 / 40 / 50</span></div>
+    <div class="phrase"><span class="en">One hundred, one thousand</span><span class="pron">[uán jándred / uán záusand]</span><span class="es">100 / 1000</span></div>
     <h3>Frases clave</h3>
     <div class="phrase"><span class="en">How much is it?</span><span class="pron">[jáu mach is it]</span><span class="es">¿Cuánto cuesta?</span></div>
     <div class="phrase"><span class="en">It's ten euros</span><span class="pron">[its ten iúros]</span><span class="es">Son diez euros</span></div>
@@ -162,55 +334,58 @@
     <div class="phrase"><span class="en">It's nine o'clock</span><span class="pron">[its náin oclóc]</span><span class="es">Son las nueve</span></div>
     <div class="phrase"><span class="en">Half past ten</span><span class="pron">[jaf past ten]</span><span class="es">Diez y media</span></div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Contá del 1 al 20 en voz alta. Después decí 5 precios inventados ("It's twelve euros", etc.) y 3 horas.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">4</span> En el aeropuerto</summary>
+<details class="day" data-day="4">
+  <summary><span class="daynum"><span class="num">4</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> En el aeropuerto</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: hacer el check-in y moverte por el aeropuerto.</div>
     <h3>Palabras clave <span class="badge b-read">leer</span></h3>
-    <div class="phrase"><span class="en">check-in / boarding pass / gate</span><span class="pron">[chékin / bórdin pas / guéit]</span><span class="es">check-in / tarjeta de embarque / puerta</span></div>
-    <div class="phrase"><span class="en">flight / delayed / luggage</span><span class="pron">[fláit / diléid / láguich]</span><span class="es">vuelo / demorado / equipaje</span></div>
-    <div class="phrase"><span class="en">window / aisle seat</span><span class="pron">[uíndou / áil sit]</span><span class="es">asiento de ventanilla / pasillo</span></div>
+    <div class="phrase"><span class="en">Check-in, boarding pass, gate</span><span class="pron">[chékin / bórdin pas / guéit]</span><span class="es">check-in / tarjeta de embarque / puerta</span></div>
+    <div class="phrase"><span class="en">Flight, delayed, luggage</span><span class="pron">[fláit / diléid / láguich]</span><span class="es">vuelo / demorado / equipaje</span></div>
+    <div class="phrase"><span class="en">Window seat, aisle seat</span><span class="pron">[uíndou / áil sit]</span><span class="es">asiento de ventanilla / pasillo</span></div>
     <h3>Frases clave</h3>
     <div class="phrase"><span class="en">Where is the check-in?</span><span class="pron">[uér is de chékin]</span><span class="es">¿Dónde es el check-in?</span></div>
     <div class="phrase"><span class="en">I have one bag to check</span><span class="pron">[ái jav uán bag tu chek]</span><span class="es">Tengo una valija para despachar</span></div>
     <div class="phrase"><span class="en">What's the gate number?</span><span class="pron">[uáts de guéit námber]</span><span class="es">¿Cuál es la puerta?</span></div>
     <div class="phrase"><span class="en">Is the flight on time?</span><span class="pron">[is de fláit on táim]</span><span class="es">¿El vuelo sale en hora?</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Hello, your passport, please.<br>
-      <span class="b">B:</span> Here you are. I have one bag to check.<br>
-      <span class="a">A:</span> Window or aisle seat?<br>
-      <span class="b">B:</span> Window, please. What's the gate number?
+      <div class="line"><span class="a">A:</span><span>Hello, your passport, please.</span></div>
+      <div class="line"><span class="b">B:</span><span>Here you are. I have one bag to check.</span></div>
+      <div class="line"><span class="a">A:</span><span>Window or aisle seat?</span></div>
+      <div class="line"><span class="b">B:</span><span>Window, please. What's the gate number?</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Hacé de vos en el mostrador: dale tu pasaporte, pedí ventanilla y preguntá la puerta, en voz alta.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">5</span> Migraciones y aduana</summary>
+<details class="day" data-day="5">
+  <summary><span class="daynum"><span class="num">5</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Migraciones y aduana</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: pasar el control de migraciones tranquilo.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
-    <div class="phrase"><span class="en">I'm here on holiday / for tourism</span><span class="pron">[áim jíar on jólidei]</span><span class="es">Estoy de vacaciones / turismo</span></div>
+    <div class="phrase"><span class="en">I'm here on holiday, for tourism</span><span class="pron">[áim jíar on jólidei]</span><span class="es">Estoy de vacaciones / turismo</span></div>
     <div class="phrase"><span class="en">I'm visiting family</span><span class="pron">[áim vísitin fámili]</span><span class="es">Vengo a visitar familia</span></div>
     <div class="phrase"><span class="en">For about three weeks</span><span class="pron">[for abáut zri uíks]</span><span class="es">Por unas tres semanas</span></div>
     <div class="phrase"><span class="en">I'm staying in Madrid</span><span class="pron">[áim stéin in madríd]</span><span class="es">Me alojo en Madrid</span></div>
     <div class="phrase"><span class="en">Here's my return ticket</span><span class="pron">[jíars mái ritérn tíket]</span><span class="es">Acá está mi pasaje de vuelta</span></div>
     <div class="phrase"><span class="en">Nothing to declare</span><span class="pron">[názin tu dicléar]</span><span class="es">Nada para declarar</span></div>
     <div class="dialog">
-      <span class="a">A:</span> What's the purpose of your trip?<br>
-      <span class="b">B:</span> I'm here on holiday. I'm visiting family.<br>
-      <span class="a">A:</span> How long are you staying?<br>
-      <span class="b">B:</span> For about three weeks.
+      <div class="line"><span class="a">A:</span><span>What's the purpose of your trip?</span></div>
+      <div class="line"><span class="b">B:</span><span>I'm here on holiday. I'm visiting family.</span></div>
+      <div class="line"><span class="a">A:</span><span>How long are you staying?</span></div>
+      <div class="line"><span class="b">B:</span><span>For about three weeks.</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Respondé en voz alta las 3 preguntas típicas: motivo del viaje, cuánto tiempo, dónde te alojás.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">6</span> Transporte: taxi, tren, metro, bus</summary>
+<details class="day" data-day="6">
+  <summary><span class="daynum"><span class="num">6</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Transporte: taxi, tren, metro, bus</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: comprar boletos y tomar transporte.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -221,16 +396,17 @@
     <div class="phrase"><span class="en">Which platform?</span><span class="pron">[uích plátform]</span><span class="es">¿Qué andén?</span></div>
     <div class="phrase"><span class="en">Stop here, please</span><span class="pron">[stop jíar plíis]</span><span class="es">Pare acá, por favor</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Hi, how much is it to the center?<br>
-      <span class="b">B:</span> About fifteen euros.<br>
-      <span class="a">A:</span> Okay. Stop here, please. Thank you!
+      <div class="line"><span class="a">A:</span><span>Hi, how much is it to the center?</span></div>
+      <div class="line"><span class="b">B:</span><span>About fifteen euros.</span></div>
+      <div class="line"><span class="a">A:</span><span>Okay. Stop here, please. Thank you!</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Simulá un taxi: pedí ir al centro, preguntá el precio y decí "stop here, please".</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">7</span> Pedir direcciones</summary>
+<details class="day" data-day="7">
+  <summary><span class="daynum"><span class="num">7</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Pedir direcciones</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: preguntar cómo llegar y entender la respuesta.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -241,16 +417,17 @@
     <div class="phrase"><span class="en">It's near / far</span><span class="pron">[its níar / far]</span><span class="es">Está cerca / lejos</span></div>
     <div class="phrase"><span class="en">Is it far from here?</span><span class="pron">[is it far from jíar]</span><span class="es">¿Está lejos de acá?</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Excuse me, how do I get to the museum?<br>
-      <span class="b">B:</span> Go straight and turn left. It's near.<br>
-      <span class="a">A:</span> Thank you very much!
+      <div class="line"><span class="a">A:</span><span>Excuse me, how do I get to the museum?</span></div>
+      <div class="line"><span class="b">B:</span><span>Go straight and turn left. It's near.</span></div>
+      <div class="line"><span class="a">A:</span><span>Thank you very much!</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Preguntá en voz alta cómo llegar a 3 lugares (station, hotel, bathroom) y repetí las indicaciones.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">8</span> En el hotel / alojamiento</summary>
+<details class="day" data-day="8">
+  <summary><span class="daynum"><span class="num">8</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> En el hotel / alojamiento</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: hacer el check-in y pedir cosas básicas.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -261,16 +438,17 @@
     <div class="phrase"><span class="en">Is breakfast included?</span><span class="pron">[is brékfast inclúded]</span><span class="es">¿El desayuno está incluido?</span></div>
     <div class="phrase"><span class="en">There's a problem with the room</span><span class="pron">[ders a próblem uíz de rum]</span><span class="es">Hay un problema con la habitación</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Hello, I have a reservation under the name Reynoso.<br>
-      <span class="b">B:</span> Welcome! Here's your key. Breakfast is at eight.<br>
-      <span class="a">A:</span> Thank you. What's the wifi password?
+      <div class="line"><span class="a">A:</span><span>Hello, I have a reservation under the name Reynoso.</span></div>
+      <div class="line"><span class="b">B:</span><span>Welcome! Here's your key. Breakfast is at eight.</span></div>
+      <div class="line"><span class="a">A:</span><span>Thank you. What's the wifi password?</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Hacé el check-in en voz alta: decí tu reserva, pedí la clave del wifi y preguntá por el desayuno.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">9</span> En el restaurante</summary>
+<details class="day" data-day="9">
+  <summary><span class="daynum"><span class="num">9</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> En el restaurante</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: pedir comida, aclarar preferencias y pagar.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -282,17 +460,18 @@
     <div class="phrase"><span class="en">The bill, please</span><span class="pron">[de bil plíis]</span><span class="es">La cuenta, por favor</span></div>
     <div class="phrase"><span class="en">It was delicious</span><span class="pron">[it uós dilíshes]</span><span class="es">Estuvo riquísimo</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Hi, a table for two, please.<br>
-      <span class="b">B:</span> Sure. Here's the menu.<br>
-      <span class="a">A:</span> I'd like this one, and water, please.<br>
-      <span class="b">B:</span> Of course!
+      <div class="line"><span class="a">A:</span><span>Hi, a table for two, please.</span></div>
+      <div class="line"><span class="b">B:</span><span>Sure. Here's the menu.</span></div>
+      <div class="line"><span class="a">A:</span><span>I'd like this one, and water, please.</span></div>
+      <div class="line"><span class="b">B:</span><span>Of course!</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Pedí una mesa, elegí un plato ("I'd like this one") y pedí la cuenta, todo en voz alta.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">10</span> Compras y pagar</summary>
+<details class="day" data-day="10">
+  <summary><span class="daynum"><span class="num">10</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Compras y pagar</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: comprar, preguntar precio/talle y pagar.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -303,16 +482,17 @@
     <div class="phrase"><span class="en">Do you take cards?</span><span class="pron">[du iu téik cards]</span><span class="es">¿Aceptan tarjeta?</span></div>
     <div class="phrase"><span class="en">Can I have the receipt?</span><span class="pron">[can ái jav de risít]</span><span class="es">¿Me da el ticket?</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Excuse me, how much is this?<br>
-      <span class="b">B:</span> It's twenty euros.<br>
-      <span class="a">A:</span> Can I try it on? And do you take cards?
+      <div class="line"><span class="a">A:</span><span>Excuse me, how much is this?</span></div>
+      <div class="line"><span class="b">B:</span><span>It's twenty euros.</span></div>
+      <div class="line"><span class="a">A:</span><span>Can I try it on? And do you take cards?</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Preguntá el precio de 3 cosas y practicá "Do you take cards?" hasta que te salga natural.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">11</span> Emergencias y salud</summary>
+<details class="day" data-day="11">
+  <summary><span class="daynum"><span class="num">11</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Emergencias y salud</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: pedir ayuda, ir a la farmacia o al médico.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -324,16 +504,17 @@
     <div class="phrase"><span class="en">I lost my passport</span><span class="pron">[ái lost mái pásport]</span><span class="es">Perdí mi pasaporte</span></div>
     <div class="phrase"><span class="en">Please call the police</span><span class="pron">[plíis col de polís]</span><span class="es">Por favor llame a la policía</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Excuse me, can you help me? I don't feel well.<br>
-      <span class="b">B:</span> Of course. Do you need a doctor?<br>
-      <span class="a">A:</span> Yes, please. Where's the pharmacy?
+      <div class="line"><span class="a">A:</span><span>Excuse me, can you help me? I don't feel well.</span></div>
+      <div class="line"><span class="b">B:</span><span>Of course. Do you need a doctor?</span></div>
+      <div class="line"><span class="a">A:</span><span>Yes, please. Where's the pharmacy?</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Practicá, con calma y claro, "Can you help me? I need a doctor" y "I lost my passport". Son las que querés que salgan solas bajo presión.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">12</span> Wifi, SIM y lo práctico</summary>
+<details class="day" data-day="12">
+  <summary><span class="daynum"><span class="num">12</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Wifi, SIM y lo práctico</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: resolver conexión y servicios.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -343,16 +524,17 @@
     <div class="phrase"><span class="en">With data, please</span><span class="pron">[uíz déita plíis]</span><span class="es">Con datos, por favor</span></div>
     <div class="phrase"><span class="en">Where can I charge my phone?</span><span class="pron">[uér can ái chars mái fóun]</span><span class="es">¿Dónde puedo cargar el celular?</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Hi, is there free wifi here?<br>
-      <span class="b">B:</span> Yes. The password is on the table.<br>
-      <span class="a">A:</span> Great, thank you!
+      <div class="line"><span class="a">A:</span><span>Hi, is there free wifi here?</span></div>
+      <div class="line"><span class="b">B:</span><span>Yes. The password is on the table.</span></div>
+      <div class="line"><span class="a">A:</span><span>Great, thank you!</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Pedí wifi y la clave en voz alta, y practicá "I need a SIM card with data, please".</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">13</span> Charlar un poco más</summary>
+<details class="day" data-day="13">
+  <summary><span class="daynum"><span class="num">13</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Charlar un poco más</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: dar tu opinión y mantener una charla simple.</div>
     <h3>Frases clave <span class="badge b-read">leer</span></h3>
@@ -363,16 +545,17 @@
     <div class="phrase"><span class="en">Really? That's great!</span><span class="pron">[ríli? dats gréit]</span><span class="es">¿En serio? ¡Qué bueno!</span></div>
     <div class="phrase"><span class="en">It was nice talking to you</span><span class="pron">[it uós náis tókin tu iu]</span><span class="es">Fue un gusto charlar</span></div>
     <div class="dialog">
-      <span class="a">A:</span> Do you like Madrid?<br>
-      <span class="b">B:</span> Yes, I really like this city! Can you recommend a place to eat?<br>
-      <span class="a">A:</span> Sure, there's a great place near here.
+      <div class="line"><span class="a">A:</span><span>Do you like Madrid?</span></div>
+      <div class="line"><span class="b">B:</span><span>Yes, I really like this city! Can you recommend a place to eat?</span></div>
+      <div class="line"><span class="a">A:</span><span>Sure, there's a great place near here.</span></div>
     </div>
     <div class="task"><b>Tarea de habla <span class="badge b-speak">hablar</span></b> — Armá 3 frases sobre vos: qué te gusta, a qué te dedicás, de dónde sos. Decilas de corrido.</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<details class="day">
-  <summary><span class="daynum">14</span> Repaso y simulacros (role-play)</summary>
+<details class="day" data-day="14">
+  <summary><span class="daynum"><span class="num">14</span><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span> Repaso y simulacros (role-play)</summary>
   <div class="daybody">
     <div class="obj">🎯 Objetivo: juntar todo en situaciones completas.</div>
     <p>Hoy no hay vocabulario nuevo: <strong>actuás</strong> las situaciones de memoria. Hacé cada escena en voz alta (ideal con tu pareja, uno hace de local):</p>
@@ -383,53 +566,358 @@
       <li>🍽️ <strong>Restaurante:</strong> mesa, pedir, pagar.</li>
       <li>🧭 <strong>Calle:</strong> pedir cómo llegar a un lugar.</li>
     </ul>
-    <div class="task"><b>Tarea final <span class="badge b-speak">hablar</span></b> — Hacé una conversación completa <b>conmigo (Claude)</b>: pedime "Practiquemos la llegada al hotel, hacé de recepcionista" y respondé en inglés. Te sigo el juego y te corrijo con suavidad.</div>
+    <div class="task"><b>Tarea final <span class="badge b-speak">hablar</span></b> — Hacé una conversación completa <b>con Claude</b>: abrí el chat y pedile "Practiquemos la llegada al hotel, hacé de recepcionista" y respondé en inglés. Te sigue el juego y te corrige con suavidad. (Más abajo tenés consignas listas para copiar.)</div>
+    <div class="day-complete"></div>
   </div>
 </details>
 
-<h2>Chuleta: frases de supervivencia 🆘</h2>
-<p>Para tener a mano en el momento (captura de pantalla y listo):</p>
-<div class="tipbox cheat">
-  <div class="phrase"><span class="en">Do you speak Spanish?</span><span class="es">¿Habla español?</span></div>
-  <div class="phrase"><span class="en">I don't understand</span><span class="es">No entiendo</span></div>
-  <div class="phrase"><span class="en">Can you repeat, please?</span><span class="es">¿Puede repetir?</span></div>
-  <div class="phrase"><span class="en">Slower, please</span><span class="es">Más despacio, por favor</span></div>
-  <div class="phrase"><span class="en">How do you say… in English?</span><span class="es">¿Cómo se dice… en inglés?</span></div>
-  <div class="phrase"><span class="en">Thank you very much</span><span class="es">Muchas gracias</span></div>
-  <div class="phrase"><span class="en">Excuse me</span><span class="es">Disculpe / permiso</span></div>
-  <div class="phrase"><span class="en">Where is the bathroom?</span><span class="es">¿Dónde está el baño?</span></div>
-  <div class="phrase"><span class="en">How much is it?</span><span class="es">¿Cuánto cuesta?</span></div>
-  <div class="phrase"><span class="en">Do you take cards?</span><span class="es">¿Aceptan tarjeta?</span></div>
-  <div class="phrase"><span class="en">The bill, please</span><span class="es">La cuenta, por favor</span></div>
-  <div class="phrase"><span class="en">Can you help me?</span><span class="es">¿Me puede ayudar?</span></div>
-  <div class="phrase"><span class="en">I need a doctor</span><span class="es">Necesito un médico</span></div>
-  <div class="phrase"><span class="en">I lost my…</span><span class="es">Perdí mi…</span></div>
-  <div class="phrase"><span class="en">Call the police, please</span><span class="es">Llame a la policía</span></div>
-  <div class="phrase"><span class="en">One moment, please</span><span class="es">Un momento, por favor</span></div>
-  <div class="phrase"><span class="en">I'm lost</span><span class="es">Estoy perdido</span></div>
-  <div class="phrase"><span class="en">Is it far?</span><span class="es">¿Está lejos?</span></div>
-  <div class="phrase"><span class="en">No problem</span><span class="es">No hay problema</span></div>
-  <div class="phrase"><span class="en">Sorry!</span><span class="es">¡Perdón!</span></div>
 </div>
 
-<h2>Practicá conmigo 🗣️</h2>
+<h2>Quiz de repaso 🧠</h2>
+<p style="color:var(--ink-soft)">Elegí la traducción correcta. Te corrige al toque y lleva el puntaje. Ideal para repasar cuando ya hiciste varios días.</p>
+<div id="quiz"></div>
+
+<h2>Chuleta: supervivencia 🆘</h2>
+<p style="color:var(--ink-soft)">Para tener a mano en el momento (sacale una captura). Cada frase tiene su 🔊.</p>
+<div class="tipbox cheat">
+  <div class="grid">
+    <div class="phrase"><span class="en">Do you speak Spanish?</span><span class="es">¿Habla español?</span></div>
+    <div class="phrase"><span class="en">I don't understand</span><span class="es">No entiendo</span></div>
+    <div class="phrase"><span class="en">Can you repeat, please?</span><span class="es">¿Puede repetir?</span></div>
+    <div class="phrase"><span class="en">Slower, please</span><span class="es">Más despacio, por favor</span></div>
+    <div class="phrase"><span class="en">How do you say… in English?</span><span class="es">¿Cómo se dice… en inglés?</span></div>
+    <div class="phrase"><span class="en">Thank you very much</span><span class="es">Muchas gracias</span></div>
+    <div class="phrase"><span class="en">Excuse me</span><span class="es">Disculpe / permiso</span></div>
+    <div class="phrase"><span class="en">Where is the bathroom?</span><span class="es">¿Dónde está el baño?</span></div>
+    <div class="phrase"><span class="en">How much is it?</span><span class="es">¿Cuánto cuesta?</span></div>
+    <div class="phrase"><span class="en">Do you take cards?</span><span class="es">¿Aceptan tarjeta?</span></div>
+    <div class="phrase"><span class="en">The bill, please</span><span class="es">La cuenta, por favor</span></div>
+    <div class="phrase"><span class="en">Can you help me?</span><span class="es">¿Me puede ayudar?</span></div>
+    <div class="phrase"><span class="en">I need a doctor</span><span class="es">Necesito un médico</span></div>
+    <div class="phrase"><span class="en">I lost my…</span><span class="es">Perdí mi…</span></div>
+    <div class="phrase"><span class="en">Call the police, please</span><span class="es">Llame a la policía</span></div>
+    <div class="phrase"><span class="en">One moment, please</span><span class="es">Un momento, por favor</span></div>
+    <div class="phrase"><span class="en">I'm lost</span><span class="es">Estoy perdido</span></div>
+    <div class="phrase"><span class="en">Is it far?</span><span class="es">¿Está lejos?</span></div>
+    <div class="phrase"><span class="en">No problem</span><span class="es">No hay problema</span></div>
+    <div class="phrase"><span class="en">Sorry!</span><span class="es">¡Perdón!</span></div>
+  </div>
+</div>
+
+<h2>Practicá con Claude 🗣️</h2>
 <div class="tipbox">
-  <p style="margin-top:0">La parte de <strong>habla</strong> rinde el triple si la practicás con alguien. Usame a mí para eso. Copiá y pegá cosas como:</p>
-  <ul>
-    <li><kbd>Hacé de mozo en un restaurante y charlemos en inglés. Corregime los errores.</kbd></li>
-    <li><kbd>Hacé de oficial de migraciones y preguntame lo típico, en inglés.</kbd></li>
-    <li><kbd>Dame 5 preguntas de small talk en inglés y esperá mis respuestas.</kbd></li>
-    <li><kbd>Tomame un mini-examen del Día 6 (transporte).</kbd></li>
-    <li><kbd>¿Cómo se pronuncia "aisle seat"? Explicámelo fácil.</kbd></li>
-  </ul>
-  <p style="margin-bottom:0">Te respondo en inglés simple, te corrijo con cariño y te doy la versión bien dicha. Cuanto más me hablás, más soltás la lengua.</p>
+  <p>La parte de <strong>habla</strong> rinde el triple si la practicás con alguien. Abrí el chat de Claude y copiá cosas como estas (tocá <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;vertical-align:-2px"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg> para copiar):</p>
+  <div class="copyline"><kbd>Hacé de mozo en un restaurante y charlemos en inglés. Corregime los errores.</kbd><button class="copybtn" aria-label="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button></div>
+  <div class="copyline"><kbd>Hacé de oficial de migraciones y preguntame lo típico, en inglés.</kbd><button class="copybtn" aria-label="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button></div>
+  <div class="copyline"><kbd>Dame 5 preguntas de small talk en inglés y esperá mis respuestas.</kbd><button class="copybtn" aria-label="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button></div>
+  <div class="copyline"><kbd>Tomame un mini-examen del Día 6 (transporte).</kbd><button class="copybtn" aria-label="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button></div>
+  <div class="copyline"><kbd>¿Cómo se pronuncia "aisle seat"? Explicámelo fácil.</kbd><button class="copybtn" aria-label="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button></div>
+  <p style="margin-bottom:0">Te responde en inglés simple, te corrige con cariño y te da la versión bien dicha. Cuanto más hablás, más soltás la lengua.</p>
 </div>
 
 <footer>
-  Inglés Intensivo para Viajeros · hecho para tu viaje a España (dic 2026 – ene 2027).<br>
+  Inglés para viajeros · hecho para el viaje de Belén <span class="heart">&amp;</span> Lucho (dic 2026 – ene 2027).<br>
   Un módulo por día, en voz alta, sin apuro. ¡Vos podés! 💪
 </footer>
 
 </div>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("jsWarn").style.display="none";
+
+  /* ---------- Text to speech ---------- */
+  var synth = window.speechSynthesis;
+  var hasTTS = !!synth;
+  if(!hasTTS){ document.getElementById("ttsWarn").style.display="block"; }
+  var voice = null, rate = 0.85, currentBtn = null;
+  var rateEl = document.getElementById("rate");
+  rateEl.addEventListener("input", function(){ rate = parseFloat(rateEl.value); });
+
+  function pickVoice(){
+    if(!hasTTS) return;
+    var vs = synth.getVoices();
+    // preferir una voz en inglés (en-US / en-GB)
+    voice = vs.find(function(v){return /^en[-_]US/i.test(v.lang);}) ||
+            vs.find(function(v){return /^en[-_]GB/i.test(v.lang);}) ||
+            vs.find(function(v){return /^en/i.test(v.lang);}) || null;
+  }
+  if(hasTTS){ pickVoice(); if(synth.onvoiceschanged !== undefined){ synth.onvoiceschanged = pickVoice; } }
+
+  function speak(text, btn){
+    if(!hasTTS || !text) return;
+    try{
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = (voice && voice.lang) || "en-US";
+      if(voice) u.voice = voice;
+      u.rate = rate;
+      if(currentBtn) currentBtn.classList.remove("playing");
+      currentBtn = btn || null;
+      if(btn) btn.classList.add("playing");
+      u.onend = u.onerror = function(){ if(btn) btn.classList.remove("playing"); currentBtn = null; };
+      synth.speak(u);
+    }catch(e){ if(btn) btn.classList.remove("playing"); }
+  }
+
+  function makeListenBtn(text){
+    var b = document.createElement("button");
+    b.className = "listen";
+    b.type = "button";
+    b.setAttribute("aria-label","Escuchar en inglés");
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a9 9 0 010 14"/></svg>';
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); speak(text, b); });
+    return b;
+  }
+
+  // Botón 🔊 en cada frase de los días y la chuleta
+  document.querySelectorAll(".daybody .phrase, .cheat .phrase").forEach(function(ph){
+    var en = ph.querySelector(".en");
+    if(!en) return;
+    ph.insertBefore(makeListenBtn(en.textContent.trim()), ph.firstChild);
+  });
+
+  // Botón "Escuchar diálogo" en cada diálogo
+  document.querySelectorAll(".dialog").forEach(function(d){
+    var lines = [];
+    d.querySelectorAll(".line").forEach(function(ln){
+      var parts = ln.querySelectorAll("span");
+      var txt = parts.length>1 ? parts[parts.length-1].textContent.trim() : ln.textContent.trim();
+      if(txt) lines.push(txt);
+    });
+    if(!lines.length) return;
+    var wrap = document.createElement("div");
+    wrap.className = "dlisten";
+    var b = document.createElement("button");
+    b.className = "btn-sm"; b.type="button";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg> Escuchar diálogo';
+    b.addEventListener("click", function(){ speakSequence(lines, b); });
+    wrap.appendChild(b);
+    d.appendChild(wrap);
+  });
+
+  function speakSequence(lines, btn){
+    if(!hasTTS) return;
+    try{
+      synth.cancel();
+      if(currentBtn) currentBtn.classList.remove("playing");
+      currentBtn = btn; btn.classList.add("playing");
+      var i = 0;
+      function next(){
+        if(i >= lines.length){ btn.classList.remove("playing"); currentBtn=null; return; }
+        var u = new SpeechSynthesisUtterance(lines[i]);
+        u.lang = (voice && voice.lang) || "en-US"; if(voice) u.voice = voice; u.rate = rate;
+        u.onend = function(){ i++; next(); };
+        u.onerror = function(){ btn.classList.remove("playing"); currentBtn=null; };
+        synth.speak(u);
+      }
+      next();
+    }catch(e){ btn.classList.remove("playing"); }
+  }
+
+  /* ---------- Ocultar español (autoevaluación) ---------- */
+  var hideEs = document.getElementById("hideEs");
+  var hideToggle = document.getElementById("hideToggle");
+  hideEs.addEventListener("change", function(){
+    document.body.classList.toggle("hide-es", hideEs.checked);
+    hideToggle.classList.toggle("on", hideEs.checked);
+    document.querySelectorAll(".es.reveal").forEach(function(e){ e.classList.remove("reveal"); });
+  });
+  document.querySelectorAll(".daybody .es, .cheat .es").forEach(function(es){
+    es.addEventListener("click", function(){
+      if(document.body.classList.contains("hide-es")) es.classList.toggle("reveal");
+    });
+  });
+
+  /* ---------- Progreso por día ---------- */
+  var KEY = "belu-ingles-progreso-v1";
+  var done = {};
+  try{ done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ done = {}; }
+  var days = Array.prototype.slice.call(document.querySelectorAll("details.day"));
+  var pbar = document.getElementById("pbar");
+  var ptxt = document.getElementById("ptxt");
+
+  days.forEach(function(d){
+    var n = d.getAttribute("data-day");
+    var holder = d.querySelector(".day-complete");
+    var btn = document.createElement("button");
+    btn.className = "mark"; btn.type = "button";
+    btn.innerHTML = '<span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="lbl"></span>';
+    holder.appendChild(btn);
+    function paint(){
+      var on = !!done[n];
+      d.classList.toggle("done", on);
+      btn.querySelector(".lbl").textContent = on ? "Día completado" : "Marcar como completado";
+    }
+    btn.addEventListener("click", function(){
+      done[n] = !done[n];
+      try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){}
+      paint(); updateProgress();
+    });
+    paint();
+  });
+  function updateProgress(){
+    var c = days.filter(function(d){ return done[d.getAttribute("data-day")]; }).length;
+    var pct = Math.round(c/days.length*100);
+    pbar.style.width = pct + "%";
+    ptxt.textContent = c + " / " + days.length;
+  }
+  updateProgress();
+
+  /* ---------- Copiar consignas ---------- */
+  document.querySelectorAll(".copybtn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var kbd = btn.parentNode.querySelector("kbd");
+      var txt = kbd ? kbd.textContent : "";
+      function ok(){ btn.classList.add("ok"); setTimeout(function(){ btn.classList.remove("ok"); }, 1200); }
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(ok).catch(function(){ fallback(txt); ok(); });
+        } else { fallback(txt); ok(); }
+      }catch(e){ fallback(txt); }
+    });
+  });
+  function fallback(txt){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(e){}
+  }
+
+  /* ---------- Quiz de repaso ---------- */
+  var QUESTIONS = [
+    { es:"¿Habla español?", ok:"Do you speak Spanish?", d:["Where are you from?","How much is it?","Can you help me?"] },
+    { es:"La cuenta, por favor", ok:"The bill, please", d:["The menu, please","A table for two, please","Can I try it on?"] },
+    { es:"Necesito un médico", ok:"I need a doctor", d:["I don't feel well","Where's the pharmacy?","I lost my passport"] },
+    { es:"¿Dónde está el baño?", ok:"Where is the bathroom?", d:["Where is the station?","Which platform?","How do I get to the hotel?"] },
+    { es:"Tengo una reserva", ok:"I have a reservation", d:["I have one bag to check","Is breakfast included?","What time is check-out?"] },
+    { es:"¿Aceptan tarjeta?", ok:"Do you take cards?", d:["How much is this?","Can I have the receipt?","Do you have a bigger size?"] },
+    { es:"Seguí derecho", ok:"Go straight", d:["Turn left","Turn right","It's near"] },
+    { es:"Perdí mi pasaporte", ok:"I lost my passport", d:["Please call the police","It hurts here","Can you help me?"] },
+    { es:"Mucho gusto", ok:"Nice to meet you", d:["See you later","How are you?","This is my partner"] },
+    { es:"Nada para declarar", ok:"Nothing to declare", d:["I'm visiting family","Here's my return ticket","I'm staying in Madrid"] }
+  ];
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+  var quizBox = document.getElementById("quiz");
+  var answered = 0, score = 0, scoreEl = null;
+
+  function buildQuiz(){
+    quizBox.innerHTML = ""; answered = 0; score = 0;
+    QUESTIONS.forEach(function(q, idx){
+      var card = document.createElement("div"); card.className = "quiz-q";
+      var opts = shuffle([q.ok].concat(q.d));
+      var qt = document.createElement("div"); qt.className="q";
+      qt.innerHTML = '<span class="n">'+(idx+1)+'.</span> ¿Cómo se dice <b>«'+q.es+'»</b>?';
+      card.appendChild(qt);
+      var ol = document.createElement("div"); ol.className="opts";
+      opts.forEach(function(o){
+        var b = document.createElement("button"); b.className="opt"; b.type="button"; b.textContent=o;
+        b.addEventListener("click", function(){
+          if(card.dataset.done) return;
+          card.dataset.done = "1"; answered++;
+          var correct = (o === q.ok);
+          if(correct){ b.classList.add("correct"); score++; }
+          else {
+            b.classList.add("wrong");
+            ol.querySelectorAll(".opt").forEach(function(x){ if(x.textContent===q.ok) x.classList.add("correct"); });
+          }
+          ol.querySelectorAll(".opt").forEach(function(x){ x.disabled = true; });
+          updateScore();
+        });
+        ol.appendChild(b);
+      });
+      card.appendChild(ol);
+      quizBox.appendChild(card);
+    });
+    // marcador
+    var sc = document.createElement("div"); sc.className="quiz-score";
+    sc.innerHTML = '<span class="txt">Respondé las preguntas…</span><button class="retry" type="button">Reiniciar</button>';
+    sc.querySelector(".retry").addEventListener("click", buildQuiz);
+    quizBox.appendChild(sc);
+    scoreEl = sc;
+    updateScore();
+  }
+  function updateScore(){
+    if(!scoreEl) return;
+    var txt = scoreEl.querySelector(".txt");
+    if(answered === 0){ txt.textContent = "Respondé las preguntas…"; scoreEl.classList.remove("win"); }
+    else if(answered < QUESTIONS.length){ txt.textContent = "Puntaje: "+score+" / "+answered; }
+    else {
+      txt.textContent = "¡Terminaste! "+score+" / "+QUESTIONS.length+(score===QUESTIONS.length?" 🎉 perfecto":"");
+      scoreEl.classList.toggle("win", score >= Math.ceil(QUESTIONS.length*0.7));
+    }
+  }
+  buildQuiz();
+
+  /* ---------- Práctica de pronunciación (reconocimiento de voz) ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recSelect = document.getElementById("recSelect");
+  var recText = document.getElementById("recText");
+  var recModel = document.getElementById("recModel");
+  var recStart = document.getElementById("recStart");
+  var recResult = document.getElementById("recResult");
+  var recUnsupported = document.getElementById("recUnsupported");
+
+  var PHRASES = ["Hello","Please","Thank you","Excuse me","Water","Help",
+    "Do you speak Spanish?","I don't understand","Can you repeat, please?",
+    "Nice to meet you","I'm from Argentina","How much is it?","What time is it?",
+    "Where is the check-in?","I have one bag to check","Window, please",
+    "I'm here on holiday","Nothing to declare","One ticket to the center, please",
+    "Stop here, please","How do I get to the station?","Go straight","Turn left",
+    "I have a reservation","What's the wifi password?","Is breakfast included?",
+    "A table for two, please","The bill, please","Do you take cards?",
+    "Can you help me?","I need a doctor","I lost my passport","Where is the bathroom?"];
+  if(recSelect){
+    PHRASES.forEach(function(ph){ var o=document.createElement("option"); o.value=ph; o.textContent=ph; recSelect.appendChild(o); });
+  }
+  function currentTarget(){ return ((recText && recText.value.trim()) || (recSelect && recSelect.value) || "").trim(); }
+  if(recModel){ recModel.addEventListener("click", function(){ speak(currentTarget(), recModel); }); }
+
+  function recShow(kind,msg){ if(!recResult)return; recResult.hidden=false; recResult.className="rec-result "+kind; recResult.textContent=msg; }
+  function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); }
+  function lev(a,b){ var m=a.length,n=b.length; if(!m)return n; if(!n)return m; var prev=[],cur=[],i,j;
+    for(j=0;j<=n;j++)prev[j]=j;
+    for(i=1;i<=m;i++){ cur[0]=i; for(j=1;j<=n;j++){ var c=a[i-1]===b[j-1]?0:1; cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+c); } for(j=0;j<=n;j++)prev[j]=cur[j]; }
+    return prev[n]; }
+  function sim(a,b){ a=norm(a); b=norm(b); if(!a&&!b)return 1; var ml=Math.max(a.length,b.length)||1; return 1-lev(a,b)/ml; }
+
+  if(!SR){
+    if(recStart) recStart.disabled = true;
+    if(recUnsupported) recUnsupported.style.display = "block";
+  } else if(recStart){
+    var listening = false;
+    recStart.addEventListener("click", function(){
+      var target = currentTarget();
+      if(!target){ recShow("info","Elegí o escribí una frase primero."); return; }
+      if(listening) return;
+      var rec; try{ rec = new SR(); }catch(e){ recShow("err","No se pudo iniciar el micrófono."); return; }
+      rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=3;
+      listening = true; recStart.classList.add("rec-on");
+      recStart.querySelector(".lbl").textContent = "Escuchando…";
+      recShow("info","🎤 Decí: «"+target+"»");
+      rec.onresult = function(e){
+        var r=e.results[0], alts=[]; for(var i=0;i<r.length;i++) alts.push(r[i].transcript);
+        var best=alts[0], bestSim=sim(target,alts[0]||"");
+        alts.forEach(function(a){ var s=sim(target,a); if(s>bestSim){bestSim=s;best=a;} });
+        var pct=Math.round(bestSim*100);
+        if(bestSim>=0.85) recShow("ok","✓ ¡Muy bien! Te entendí: «"+best+"» ("+pct+"%)");
+        else if(bestSim>=0.6) recShow("warn","👍 Casi. Te entendí: «"+best+"». Escuchá el modelo y probá de nuevo.");
+        else recShow("err","🔁 Te entendí: «"+best+"». Probá más lento, marcando el final de cada palabra.");
+      };
+      rec.onerror = function(e){
+        if(e.error==="not-allowed"||e.error==="service-not-allowed") recShow("err","Necesito permiso del micrófono. Habilitalo en el navegador y probá de nuevo.");
+        else if(e.error==="no-speech") recShow("warn","No te escuché. Acercate al micrófono y probá de nuevo.");
+        else recShow("err","Hubo un problema con el micrófono. Probá de nuevo.");
+      };
+      rec.onend = function(){ listening=false; recStart.classList.remove("rec-on"); recStart.querySelector(".lbl").textContent="Grabar y comparar"; };
+      try{ rec.start(); }catch(e){ listening=false; recStart.classList.remove("rec-on"); recStart.querySelector(".lbl").textContent="Grabar y comparar"; }
+    });
+  }
+
+})();
+</script>
 </body>
 </html>
