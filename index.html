@@ -1004,7 +1004,14 @@
           var active = map[en.target.id];
           if(active){
             active.link.classList.add("active");
-            active.link.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+            // Centrar el ítem activo SOLO en horizontal, sin mover el scroll vertical de la página
+            var nav = document.getElementById("navlinks");
+            if(nav){
+              var lr = active.link.getBoundingClientRect();
+              var nr = nav.getBoundingClientRect();
+              var delta = (lr.left - nr.left) - (nav.clientWidth - active.link.offsetWidth) / 2;
+              nav.scrollBy({ left: delta, behavior: "smooth" });
+            }
           }
         }
       });
