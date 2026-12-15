@@ -132,6 +132,8 @@
     background:var(--surface);border:1px solid var(--line);
     padding:6px 12px;border-radius:9px;color:var(--ink);box-shadow:var(--shadow-sm);
   }
+  .route a.city{cursor:pointer;transition:border-color .18s,color .18s,transform .18s,box-shadow .18s}
+  .route a.city:hover{border-color:var(--terra);color:var(--terra-deep);transform:translateY(-2px);box-shadow:var(--shadow)}
   .route .arr{color:var(--terra);font-size:13px;opacity:.75}
 
   /* countdown */
@@ -379,14 +381,14 @@
     <p class="sub">Casi un mes entre <b>Madrid</b>, <b>Lloret de Mar</b> y la Costa Brava —con una escapada por <b>Berlín y el Benelux</b>— para visitar a la hermana y la sobrina, y arrancar el año nuevo del otro lado del Atlántico.</p>
 
     <div class="route">
-      <span class="city">Rosario</span><span class="arr">→</span>
-      <span class="city">Madrid</span><span class="arr">→</span>
-      <span class="city">Lloret</span><span class="arr">→</span>
-      <span class="city">Berlín</span><span class="arr">→</span>
-      <span class="city">Colonia</span><span class="arr">→</span>
-      <span class="city">Ámsterdam</span><span class="arr">→</span>
-      <span class="city">Lloret</span><span class="arr">→</span>
-      <span class="city">Rosario</span>
+      <a class="city" href="#vuelos">Rosario</a><span class="arr">→</span>
+      <a class="city" href="#madrid">Madrid</a><span class="arr">→</span>
+      <a class="city" href="#lloret">Lloret</a><span class="arr">→</span>
+      <a class="city" href="#europa">Berlín</a><span class="arr">→</span>
+      <a class="city" href="#europa">Colonia</a><span class="arr">→</span>
+      <a class="city" href="#europa">Ámsterdam</a><span class="arr">→</span>
+      <a class="city" href="#lloret">Lloret</a><span class="arr">→</span>
+      <a class="city" href="#vuelos">Rosario</a>
     </div>
 
     <div class="countdown" id="countdown">
