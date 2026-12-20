@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Itinerario del viaje de Belén y Lucho por Europa — Madrid, Lloret de Mar, Costa Brava, Berlín y Benelux. Diciembre 2026 – Enero 2027.">
+<meta name="description" content="Itinerario del viaje de Belén y Lucho por Europa — Madrid, Lloret de Mar, Costa Brava, Barcelona y Lisboa. Diciembre 2026 – Enero 2027.">
 <title>Belén y Lucho · Europa 2026–2027</title>
-<meta name="claude:search" content="Página de itinerario de un viaje de pareja por Europa entre diciembre 2026 y enero 2027. Recorre Madrid, Lloret de Mar, la Costa Brava, Berlín, Colonia, Ámsterdam y Amberes con fechas, vuelos, trenes y alojamiento. Incluye cuenta regresiva al despegue, línea de tiempo, lista de apps, armado de valija y un checklist de pendientes que se guarda en el navegador. Estilo cálido y editorial.">
+<meta name="claude:search" content="Página de itinerario de un viaje de pareja por Europa entre diciembre 2026 y enero 2027. Recorre Madrid, Lloret de Mar, la Costa Brava, Barcelona y Lisboa con fechas, vuelos, trenes y alojamiento. Incluye cuenta regresiva al despegue, línea de tiempo, lista de apps, armado de valija y un checklist de pendientes que se guarda en el navegador. Estilo cálido y editorial.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -332,6 +332,12 @@
   footer .f-sub{color:var(--ink-mute);font-size:13.5px;margin-top:8px}
   footer .heart{color:var(--terra)}
 
+  /* barcelona venues */
+  .cat{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:1.18rem;font-weight:600;color:var(--ink);margin:28px 0 12px}
+  .cat span{font-size:1.05rem;line-height:1}
+  .addr{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--ink-mute);margin-top:12px;line-height:1.45;font-family:var(--mono)}
+  .addr svg{width:13px;height:13px;flex:none;margin-top:2px;stroke-width:2;color:var(--terra)}
+
   /* responsive */
   @media (max-width:860px){
     .g3{grid-template-columns:1fr 1fr}
@@ -364,7 +370,8 @@
       <a href="#madrid">Madrid</a>
       <a href="#lloret">Lloret</a>
       <a href="#costabrava">Costa Brava</a>
-      <a href="#europa">Berlín + Benelux</a>
+      <a href="#barcelona">Barcelona</a>
+      <a href="#europa">Lisboa</a>
       <a href="#apps">Apps</a>
       <a href="#valija">Valija</a>
       <a href="#dinero">Dinero</a>
@@ -378,15 +385,13 @@
   <div class="wrap">
     <span class="eyebrow">Diciembre 2026 — Enero 2027</span>
     <h1>Belén <span class="amp">&amp;</span> Lucho<br>en Europa</h1>
-    <p class="sub">Casi un mes entre <b>Madrid</b>, <b>Lloret de Mar</b> y la Costa Brava —con una escapada por <b>Berlín y el Benelux</b>— para visitar a la hermana y la sobrina, y arrancar el año nuevo del otro lado del Atlántico.</p>
+    <p class="sub">Casi un mes entre <b>Madrid</b>, <b>Lloret de Mar</b> y la Costa Brava —con una escapada a <b>Lisboa</b>— para visitar a la hermana y la sobrina, y arrancar el año nuevo del otro lado del Atlántico.</p>
 
     <div class="route">
       <a class="city" href="#vuelos">Rosario</a><span class="arr">→</span>
       <a class="city" href="#madrid">Madrid</a><span class="arr">→</span>
       <a class="city" href="#lloret">Lloret</a><span class="arr">→</span>
-      <a class="city" href="#europa">Berlín</a><span class="arr">→</span>
-      <a class="city" href="#europa">Colonia</a><span class="arr">→</span>
-      <a class="city" href="#europa">Ámsterdam</a><span class="arr">→</span>
+      <a class="city" href="#europa">Lisboa</a><span class="arr">→</span>
       <a class="city" href="#lloret">Lloret</a><span class="arr">→</span>
       <a class="city" href="#vuelos">Rosario</a>
     </div>
@@ -422,8 +427,8 @@
       </div>
       <div class="card">
         <div class="tl">
-          <div class="tl-item gold"><div class="tl-dot"></div><div class="tl-date">14 – 21 ENE</div><div class="tl-title">Escapada: Berlín + Benelux</div><div class="tl-desc">Berlín, Colonia, Ámsterdam y Amberes.</div></div>
-          <div class="tl-item teal"><div class="tl-dot"></div><div class="tl-date">21 – 24 ENE</div><div class="tl-title">Vuelta a Lloret</div><div class="tl-desc">Tiempo con la familia.</div></div>
+          <div class="tl-item gold"><div class="tl-dot"></div><div class="tl-date">14 – 19 ENE</div><div class="tl-title">Escapada a Lisboa</div><div class="tl-desc">5 noches · el clima más amable del invierno.</div></div>
+          <div class="tl-item teal"><div class="tl-dot"></div><div class="tl-date">19 – 24 ENE</div><div class="tl-title">Vuelta a Lloret</div><div class="tl-desc">Tiempo con la familia.</div></div>
           <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">25 ENE</div><div class="tl-title">Lloret → Madrid</div><div class="tl-desc">Pernocte antes del regreso.</div></div>
           <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">26 ENE</div><div class="tl-title">Vuelo Madrid → Rosario</div><div class="tl-desc">De vuelta a casa.</div></div>
         </div>
@@ -574,6 +579,21 @@
       </div>
       <p class="muted" style="font-size:13px;margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px">Editorial Comisura es editorial, no librería — rechequear eventos cerca de la fecha.</p>
     </div>
+
+    <div class="card hover" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div>
+          <div class="subcard-title">Un antojo · mercería</div>
+          <h3>Almacén de Pontejos</h3>
+        </div>
+        <span class="badge b-terra b-dot">para visitar</span>
+      </div>
+      <p>La mercería mítica de Madrid (desde 1913): tres plantas de botones, cintas, hilos y labores, con mostradores de madera y lámparas antiguas. Un paraíso para curiosear, a pasos del hostal —al estilo de La Crisálida.</p>
+      <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Calle del Correo 4, Sol · 9:30–14 y 17–20:30 · domingos cerrado</div>
+      <div class="note info" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Cierra domingos y el 1/1 es feriado, así que la mejor ventana es el <b>30 a la tarde</b> (reabre 17:00) o el <b>31 a la mañana</b>.</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -653,85 +673,203 @@
   </div>
 </section>
 
+<!-- BARCELONA EN EL DÍA -->
+<section class="block" id="barcelona">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg></div>
+      <div><h2>Barcelona en el día</h2><div class="kick">Escapadas desde Lloret · ferias, librerías, vinilos y cultura</div></div>
+    </div>
+
+    <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span><b>Ventana:</b> del <b>2 al 15 de enero</b> se puede ir y volver en el día. <b>Cómo llegar:</b> bus directo Lloret → Barcelona (Estació del Nord), ~1h10–1h30. Un día alcanza para <b>2–3 paradas</b>.</span>
+    </div>
+    <p class="lead">Selección pensada para nuestros intereses: ferias de segunda mano, librerías, vinilos y cultura. Lo clásico de Gaudí (Sagrada Família, Park Güell, Casa Batlló) queda aparte —probablemente lo recorramos con Pauli.</p>
+
+    <div class="cat"><span>🎯</span> La feria de segunda mano</div>
+    <div class="card hover">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <h3>Mercat dels Encants <span class="muted" style="font-weight:400;font-size:.9rem">· Fira de Bellcaire</span></h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="badge b-warn b-dot">Cerrado mar · jue · dom</span>
+          <span class="badge b-info">Mejor a la mañana</span>
+        </div>
+      </div>
+      <p>El gran mercado de pulgas de Barcelona —uno de los más antiguos de Europa—: antigüedades, vintage, segunda mano y coleccionismo, bajo el famoso techo espejado junto a Plaça de les Glòries. Ir temprano para revolver tranquilos, y planificar el día de Barcelona justo en una fecha que abra.</p>
+      <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Carrer de los Castillejos 158, Eixample · Lun · Mié · Vie · Sáb, 9–20h</div>
+    </div>
+
+    <div class="cat"><span>📚</span> Librerías</div>
+    <div class="grid g3">
+      <div class="card hover">
+        <h3>Llibreria Finestres</h3>
+        <p>La más linda, con café al fondo. Dos locales enfrentados: uno de arte, música, teatro y diseño; otro de narrativa, <b>poesía, ensayo y filosofía</b>. Totalmente nuestro mundo.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Carrer de la Diputació 249, Eixample</div>
+      </div>
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h3>On the Road</h3><span class="badge b-terra b-dot">para Belén</span></div>
+        <p>Joyita en el Born especializada en <b>Generación Beat y poesía</b>, con un librero que arma eventos y comunidad.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Carrer de Verdaguer i Callís 14, Ciutat Vella (Born)</div>
+      </div>
+      <div class="card hover">
+        <h3>La Ciutat Invisible</h3>
+        <p>La librería de referencia del palo político y social (anarquista), en el barrio de Sants. Queda un poco a trasmano, pero vale si buscamos ese costado.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Carrer Riera d'Escuder 38, Sants</div>
+      </div>
+    </div>
+
+    <div class="cat"><span>🎵</span> Disquerías (vinilos)</div>
+    <div class="grid g2">
+      <div class="card hover">
+        <h3>Revólver Records</h3>
+        <p>Clásica, en Carrer dels Tallers (la "calle de la música" del Raval). Mucho vinilo nuevo y algo de usado; hay más planta arriba.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Carrer dels Tallers 11, Ciutat Vella (Raval)</div>
+      </div>
+      <div class="card hover">
+        <h3>Disco 100</h3>
+        <p>En Gràcia, unos <b>13.000 discos</b> para revolver con calma. Se combina con una vuelta por el barrio, que es precioso.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Carrer de l'Escorial 33, Gràcia</div>
+      </div>
+    </div>
+
+    <div class="cat"><span>🏛️</span> Mercados y cultura</div>
+    <div class="grid g2">
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h3>Mercat de Sant Antoni</h3><span class="badge b-info">Dom: libros viejos</span></div>
+        <p>Mercado modernista restaurado. Los <b>domingos a la mañana</b> suma el mercadillo de libros viejos y coleccionismo: otra cita para buscadores.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Carrer del Comte d'Urgell 1, Eixample</div>
+      </div>
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h3>CCCB</h3><span class="badge b-warn b-dot">Cerrado lun</span></div>
+        <p>Centre de Cultura Contemporània: exposiciones de ideas, ciudad y pensamiento. Muy en nuestra sintonía.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Carrer de Montalegre 5, Ciutat Vella (Raval)</div>
+      </div>
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h3>MACBA</h3><span class="badge b-warn b-dot">Cerrado mar</span></div>
+        <p>Museu d'Art Contemporani, en el edificio blanco de Richard Meier, corazón del Raval. <b>Pegado al CCCB</b> —se hacen los dos juntos.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Plaça dels Àngels 1, Ciutat Vella (Raval)</div>
+      </div>
+      <div class="card hover">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h3>Palau de la Música Catalana</h3><span class="badge b-terra">concierto de noche</span></div>
+        <p>Joya del modernismo catalán, Patrimonio de la Humanidad. Visita guiada o, mejor todavía, un <b>concierto de noche</b> si coincide alguna fecha.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> C/ Palau de la Música 4-6, Ciutat Vella</div>
+      </div>
+    </div>
+
+    <div class="cat"><span>✨</span> Dos ideas más</div>
+    <div class="grid g2">
+      <div class="card hover">
+        <h3>Filmoteca de Catalunya</h3>
+        <p>Cine de repertorio y ciclos a precio muy bajo, en pleno Raval. Planazo de tarde para el costado cinéfilo.</p>
+        <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Plaça de Salvador Seguí 1-9, Ciutat Vella (Raval)</div>
+      </div>
+      <div class="card hover">
+        <h3>Perderse por Gràcia</h3>
+        <p>Plazas, bares, librerías y disquerías de barrio. El paseo "sin agenda" perfecto para los dos —ahí cae Disco 100.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="subcard-title">🗺️ Por zona, para no cruzar la ciudad</div>
+      <div class="grid g2" style="gap:16px 24px;margin-top:4px">
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--terra-deep);margin-bottom:6px">Raval / Ciutat Vella</h4>
+          <p class="muted" style="font-size:13.5px">CCCB + MACBA + Filmoteca + Revólver Records + Palau de la Música + On the Road (Born). Todo caminable entre sí.</p>
+        </div>
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px">Eixample</h4>
+          <p class="muted" style="font-size:13.5px">Finestres + Mercat de Sant Antoni.</p>
+        </div>
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:6px">Glòries / Eixample este</h4>
+          <p class="muted" style="font-size:13.5px">Els Encants.</p>
+        </div>
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--rose);margin-bottom:6px">Gràcia</h4>
+          <p class="muted" style="font-size:13.5px">Disco 100 + vuelta por el barrio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- EUROPA: BERLIN + BENELUX -->
 <section class="block" id="europa">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-ico t-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div>
-      <div><h2>Escapada: Berlín + Benelux</h2><div class="kick">14 – 21 ene · Berlín · Colonia · Ámsterdam · Amberes</div></div>
+      <div class="sec-ico t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+      <div><h2>Escapada a Lisboa</h2><div class="kick">14 – 19 ene · 5 noches · el invierno más amable</div></div>
     </div>
+
+    <p class="lead">5 noches en Lisboa, la opción con el clima más amable del invierno. De vuelta en Lloret el 19 para los últimos días con la familia. Fechas flexibles: se puede estirar a 6 noches (volver el 20) sin tocar el resto del viaje.</p>
 
     <div class="card" style="margin-bottom:16px">
       <div class="subcard-title">Itinerario</div>
       <div class="legday">
-        <div class="ld-date"><div class="ld-day">Jue</div><div class="ld-num">14</div></div>
-        <div class="ld-body"><b>Lloret → Barcelona → vuelo a Berlín</b><p>Bus hasta BCN y vuelo. Noche 1 de 3 en Berlín.</p></div>
+        <div class="ld-date"><div class="ld-day">Mié</div><div class="ld-num">14</div></div>
+        <div class="ld-body"><b>Lloret → Barcelona → vuelo a Lisboa</b><p>Bus hasta BCN y vuelo directo (~2h). Tarde: instalarse y primer paseo por Baixa y Chiado. Noche 1 de 5.</p></div>
       </div>
       <div class="legday">
-        <div class="ld-date"><div class="ld-day">Vie–Sáb</div><div class="ld-num">15·16</div></div>
-        <div class="ld-body"><b>Berlín a fondo</b><p>Dos días completos para la ciudad.</p></div>
+        <div class="ld-date"><div class="ld-day">Jue</div><div class="ld-num">15</div></div>
+        <div class="ld-body"><b>Alfama</b><p>Castelo de São Jorge, la Sé y los miradouros (Senhora do Monte, Portas do Sol). A la noche, <b>fado</b> en una casa del barrio.</p></div>
       </div>
       <div class="legday">
-        <div class="ld-date"><div class="ld-day">Dom</div><div class="ld-num">17</div></div>
-        <div class="ld-body"><b>Tren Berlín → Colonia</b><p>ICE ~4h20. 1 noche. ⚠️ Obras en la línea, puede tardar más.</p></div>
+        <div class="ld-date"><div class="ld-day">Vie</div><div class="ld-num">16</div></div>
+        <div class="ld-body"><b>Belém</b><p>Mosteiro dos Jerónimos, Torre de Belém y los pastéis de Belém. Tarde en LX Factory (librería Ler Devagar).</p></div>
       </div>
       <div class="legday">
-        <div class="ld-date"><div class="ld-day">Lun</div><div class="ld-num">18</div></div>
-        <div class="ld-body"><b>Tren Colonia → Ámsterdam</b><p>ICE ~2h40, directo. Noche 1 de 3 en Ámsterdam.</p></div>
+        <div class="ld-date"><div class="ld-day">Sáb</div><div class="ld-num">17</div></div>
+        <div class="ld-body"><b>Día entero a Sintra</b><p>Tren ~40 min: Palácio da Pena y Quinta da Regaleira.</p></div>
       </div>
       <div class="legday">
-        <div class="ld-date"><div class="ld-day">Mar</div><div class="ld-num">19</div></div>
-        <div class="ld-body"><b>Ámsterdam</b><p>Día completo en la ciudad.</p></div>
+        <div class="ld-date"><div class="ld-day">Dom</div><div class="ld-num">18</div></div>
+        <div class="ld-body"><b>Chiado literario</b><p>Livraria Bertrand, café A Brasileira (Pessoa), Bairro Alto y Príncipe Real. Último paseo.</p></div>
       </div>
       <div class="legday">
-        <div class="ld-date"><div class="ld-day">Mié</div><div class="ld-num">20</div></div>
-        <div class="ld-body"><b>Día a Amberes</b><p>Tren directo ~1h10: Plantin-Moretus, Rubens, estación. A dormir de vuelta a Ámsterdam.</p></div>
+        <div class="ld-date"><div class="ld-day">Lun</div><div class="ld-num">19</div></div>
+        <div class="ld-body"><b>Vuelo Lisboa → Barcelona</b><p>Mañana libre → vuelo → bus a Lloret.</p></div>
       </div>
-      <div class="legday">
-        <div class="ld-date"><div class="ld-day">Jue</div><div class="ld-num">21</div></div>
-        <div class="ld-body"><b>Vuelo Ámsterdam → Barcelona</b><p>~2h → bus a Lloret.</p></div>
-      </div>
+    </div>
+
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 001.7 3h16.9a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <span>Belém queda el <b>viernes</b> a propósito: el <b>Mosteiro dos Jerónimos cierra los lunes</b>. Clima de enero: suave (~15°C) pero con posible lluvia —paraguas chico y campera impermeable. Con valijas de 10 kg, elegí una tarifa de vuelo con bolso de cabina incluido.</span>
     </div>
 
     <h3 style="font-family:var(--serif);font-size:1.3rem;margin:28px 0 14px">Qué ver — imperdibles</h3>
     <div class="grid g2">
       <div class="card hover">
-        <h3 style="color:var(--terra-deep)">Berlín</h3>
+        <h3 style="color:var(--terra-deep)">Chiado y lo literario</h3>
         <ul class="ul">
-          <li>El <b>Muro</b>: Gedenkstätte Berliner Mauer (Bernauer Straße) + <b>East Side Gallery</b></li>
-          <li>Puerta de Brandeburgo + <b>Reichstag</b> (reservar)</li>
-          <li>Memorial del Holocausto + Topografía del Terror</li>
-          <li>Isla de los Museos / <b>Neues Museum</b> (Nefertiti; Pergamon en obras)</li>
-          <li>Kreuzberg/Neukölln · Prenzlauer Berg · Hackescher Markt</li>
-          <li><b>Berliner Ensemble</b> (Brecht) · Hamburger Bahnhof</li>
+          <li><b>Livraria Bertrand</b> ⭐ la librería en activo más antigua del mundo (1732); pedir que sellen el libro · R. Garrett 73-75</li>
+          <li><b>Café A Brasileira</b> — el café de Pessoa, con su estatua · R. Garrett 120</li>
+          <li><b>Ler Devagar</b> — librería en una antigua imprenta, con vinilos (en LX Factory) · R. Rodrigues de Faria 103</li>
+          <li><b>Praça do Comércio</b> + subida por la Rua Augusta</li>
         </ul>
       </div>
       <div class="card hover">
-        <h3 style="color:var(--teal)">Colonia</h3>
+        <h3 style="color:var(--teal)">Alfama y miradouros</h3>
         <ul class="ul teal">
-          <li><b>Catedral</b> (Dom) + casco antiguo junto al Rin</li>
-          <li><b>Museo Ludwig</b> — arte moderno</li>
-          <li><b>Kolumba</b> — arquitectura de Zumthor</li>
-          <li>Cervecería de <b>Kölsch</b></li>
+          <li><b>Castelo de São Jorge</b> — la mejor panorámica, ideal a media tarde</li>
+          <li>Miradouros: <b>Senhora do Monte</b> (el más alto), Portas do Sol / Santa Luzia</li>
+          <li>La <b>Sé</b> y perderse por las callecitas</li>
+          <li>Noche de <b>fado</b> (reservar) — ej. Clube de Fado, R. de São João da Praça 94</li>
         </ul>
       </div>
       <div class="card hover">
-        <h3 style="color:var(--terra-deep)">Ámsterdam</h3>
+        <h3 style="color:var(--terra-deep)">Belém</h3>
         <ul class="ul">
-          <li><b>Rijksmuseum</b> y <b>Van Gogh</b> (reservar)</li>
-          <li><b>Casa de Ana Frank</b> (reservar con mucha anticipación)</li>
-          <li>Canales + barrio <b>Jordaan</b> · Begijnhof · Casa de Rembrandt</li>
-          <li>Librerías: Athenaeum, American Book Center</li>
-          <li>Cafés "bruin"</li>
+          <li><b>Mosteiro dos Jerónimos</b> (manuelino, entrada online) ⚠️ cerrado lunes · Praça do Império</li>
+          <li><b>Torre de Belém</b> + Padrão dos Descobrimentos</li>
+          <li><b>Pastéis de Belém</b>, el pastel de nata original · R. de Belém 84-92</li>
+          <li><b>MAAT</b> — arte y arquitectura a orillas del Tajo</li>
         </ul>
       </div>
       <div class="card hover">
-        <h3 style="color:var(--gold)">Amberes <span style="font-size:13px;font-weight:500;color:var(--ink-mute)">· día</span></h3>
+        <h3 style="color:var(--gold)">Sintra <span style="font-size:13px;font-weight:500;color:var(--ink-mute)">· día</span></h3>
         <ul class="ul">
-          <li><b>Museo Plantin-Moretus</b> ⭐ la imprenta más antigua (para Belén)</li>
-          <li><b>Estación Central</b></li>
-          <li>Catedral (Rubens) · Casa de Rubens (verificar si reabrió)</li>
-          <li>Casco antiguo</li>
+          <li><b>Palácio da Pena</b> ⭐ el palacio de cuento; entrada online y llegar temprano</li>
+          <li><b>Quinta da Regaleira</b> — jardines, grutas y el pozo iniciático</li>
+          <li><b>Castelo dos Mouros</b> + centro histórico de Sintra</li>
         </ul>
       </div>
     </div>
@@ -740,23 +878,18 @@
       <div class="card">
         <div class="subcard-title">Dónde dormir — zonas</div>
         <ul class="ul">
-          <li><b>Berlín:</b> Mitte (céntrico; candidato: Karl-Liebknecht-Str. 32a, pegado a Alexanderplatz). Alt.: Prenzlauer Berg, Kreuzberg.</li>
-          <li><b>Colonia:</b> Altstadt, cerca de catedral y estación. Alt.: Belgisches Viertel.</li>
-          <li><b>Ámsterdam:</b> Jordaan o De Pijp. Evitar De Wallen. Cerca de Centraal (día a Amberes + Schiphol).</li>
+          <li><b>Chiado / Baixa:</b> céntrico, caminable y cerca de lo literario y del transporte. La base recomendada.</li>
+          <li><b>Alfama:</b> más atmosférico, pero con mucha pendiente.</li>
         </ul>
       </div>
       <div class="card">
-        <div class="subcard-title">Cómo reservar</div>
+        <div class="subcard-title">Cómo llegar y reservar</div>
         <ul class="ul teal">
-          <li><b>Vuelos:</b> BCN→Berlín (Vueling/Ryanair/easyJet) y Ámsterdam→BCN (KLM/Transavia/Vueling). Enero = temporada baja.</li>
-          <li><b>Trenes DB:</b> tarifas <b>Sparpreis</b> desde ~€20 (suben) → reservar en bahn.de / DB Navigator cuanto antes.</li>
-          <li><b>Costo aprox.:</b> ~€130–280 por persona los cuatro tramos de tren. Pago en euros con la Tarjeta Global.</li>
+          <li><b>Vuelos:</b> Barcelona ↔ Lisboa directos y frecuentes (TAP, Vueling, Ryanair), ~2h. Enero = temporada baja.</li>
+          <li><b>Sintra:</b> tren desde la estación de Rossio (~40 min). Entradas de la Pena online y a primera hora.</li>
+          <li><b>Pago:</b> en euros con la Tarjeta Global.</li>
         </ul>
       </div>
-    </div>
-
-    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 001.7 3h16.9a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-      <span><b>Obras Berlín–Hannover</b> (oct 2026 – dic 2027): afectan al ICE Berlín→Colonia. Chequear el horario del día 17 en bahn.de. Con valijas de 10 kg, elegir tarifa de vuelo que incluya el bolso de cabina.</span>
     </div>
   </div>
 </section>
@@ -891,7 +1024,7 @@
     <div class="cta">
       <div>
         <h3>Curso de inglés para viajeros</h3>
-        <p>Lectura + habla, intensivo. Para repasar antes de aterrizar en Berlín y Ámsterdam.</p>
+        <p>Lectura + habla, intensivo. Para repasar antes de aterrizar en Lisboa.</p>
       </div>
       <a class="btn" href="ingles.html">Abrir el curso
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -914,7 +1047,7 @@
     </div>
 
     <ul class="todo" id="todo">
-      <li data-id="t1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Reservar la escapada: vuelos BCN→Berlín (14/1) y Ámsterdam→BCN (21/1); trenes Berlín-Colonia-Ámsterdam (+ ida/vuelta a Amberes); alojamiento en Berlín, Colonia y Ámsterdam.</span></li>
+      <li data-id="t1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Reservar la escapada a Lisboa: vuelos Barcelona→Lisboa (14/1) y Lisboa→Barcelona (19/1); alojamiento en Chiado/Baixa; entradas de Sintra (Palácio da Pena) online; y la noche de fado.</span></li>
       <li data-id="t2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Confirmar la reserva de El Secreto de las Letras (menú + hora, con 2 días de aviso).</span></li>
       <li data-id="t3"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Coordinar con la hermana el tramo Barcelona → Lloret del día 2.</span></li>
       <li data-id="t4"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></span><span class="txt">Reservar por TheFork el almuerzo del 1/1.</span></li>
